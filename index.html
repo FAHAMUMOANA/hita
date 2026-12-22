@@ -550,10 +550,10 @@ button.rise:not(:disabled):active{transform:none;color:#fff}button.rise:active .
   h2{font-size:26px}
   #side:not(:empty){background:none;border:0;padding:0 var(--pad) calc(12px + var(--sb))}#side .li{min-height:42px}#side .li:last-child{border:2.5px solid var(--navy)}
   .land .menu .fold{margin:2px 0 0}.menu{gap:11px;padding-top:13px}.hero .disc{width:min(72vw,calc(var(--sv)*.37))}
-  .set{margin-bottom:9px}.set h3{font-size:16px;line-height:1.05}.set .cells{gap:6px}.set .cells button,.mini .fold .cells button{padding:4px;border-radius:12px;min-height:44px}
+  .mini .set{margin-bottom:5px}.set h3{font-size:16px;line-height:1.05}.set .cells{gap:6px}.set .cells button,.mini .fold .cells button{padding:4px;border-radius:12px;min-height:44px}
   .mini .fold .cells{gap:5px}
-  .mini .fold{margin-bottom:8px}
-  .mini .invite{padding:8px 40px 14px 14px;gap:6px 8px;border-radius:20px}.mini .invite::after{width:24px;background-size:16px 16px}.mini .invite .code{font-size:46px;margin-top:0;-webkit-text-stroke-width:7px}
+  .mini .fold{margin-bottom:5px}.mini .fold>summary{min-height:41px}.mini .fold .gens button{padding:4px 2px;font-size:13.5px;line-height:1.1;text-align:center}.mini .fold .gens{gap:7px 6px}
+  .mini .invite{padding:5px 40px 10px 14px;gap:3px 8px;margin-bottom:9px;border-radius:20px}.mini .invite>.go{min-height:48px}.mini .last{padding-top:7px;padding-bottom:calc(9px + var(--sb))}.mini .last .go{min-height:50px}.mini .invite::after{width:24px;background-size:16px 16px}.mini .invite .code{font-size:46px;margin-top:0;-webkit-text-stroke-width:7px}
   .last{background:var(--grass);border-top:4px solid var(--navy);padding-top:10px}.mini .last{gap:12px}
   .song{padding:12px 14px}.say{gap:14px}.phone .say{padding-top:0}
   .duo .ctl .row button,.split.keep .ctl .row button{padding:6px 12px;min-height:44px}.duo .ctl .row,.split.keep .ctl .row{gap:6px}
@@ -573,7 +573,7 @@ button.rise:not(:disabled):active{transform:none;color:#fff}button.rise:active .
   .side2{gap:8px;padding:0}
   .tl .slot{min-height:40px}.tl .li:not(.slot){min-height:31px;margin-bottom:3px}.tl .slot{margin-bottom:3px}.stage:has(.tlp){gap:8px}
   .tlp .rec{grid-template-columns:72px minmax(0,1fr)!important;gap:8px 14px}.tlp .rec>.disc{width:72px!important}
-  .mini .set:has(+.fold){margin-bottom:12px}
+  .mini .set:has(+.fold){margin-bottom:9px}
 }
 @media (max-height:500px) and (min-aspect-ratio:4/3) and (pointer:coarse){
   :root{--fit:calc(var(--sv) - 52px)}
