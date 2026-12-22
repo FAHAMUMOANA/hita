@@ -86,7 +86,16 @@ claude-header{display:flex;align-items:center;height:var(--head);margin:0 var(--
 .turn{animation:turn 30s linear infinite}.turn.f{animation-duration:5s}
 @keyframes turn{to{transform:rotate(360deg)}}
 .neon{display:block;width:100%;height:auto;overflow:visible}
-.plate{fill:var(--black)}
+/* the record behind the sign: grooves, a sheen that makes the turning visible, a dark label */
+.vinyl{position:absolute;inset:0;border-radius:50%;animation:turn 3.6s linear infinite;will-change:transform;background:
+  radial-gradient(circle closest-side,#141414 0 3%,#999 3% 3.8%,transparent 4.2%),
+  linear-gradient(#999,#999) 50% 36%/1px 7% no-repeat,
+  radial-gradient(circle closest-side,#333 0 33%,#141414 33.6% 37%,transparent 37.6%),
+  radial-gradient(circle closest-side,transparent 57%,#141414 57.4% 58.6%,transparent 59%,transparent 78%,#141414 78.4% 79.6%,transparent 80%,transparent 96%,#141414 96.6%),
+  conic-gradient(from 20deg,transparent 0 4%,rgba(255,255,255,.34) 10%,transparent 17% 47%,rgba(255,255,255,.2) 54%,transparent 60% 74%,rgba(255,255,255,.1) 78%,transparent 82%),
+  repeating-radial-gradient(circle closest-side,#141414 0 1.3%,#333 1.7% 2%,#141414 2.4% 2.6%)}
+.buzz .vinyl{inset:10%}
+.buzz .disc line{stroke-width:3}
 .disc>.neon{inset:auto;left:14%;top:28%;width:72%;height:auto;z-index:1}
 .once{animation:turn 1.3s cubic-bezier(.6,0,.15,1)}
 .mk{width:22px;height:22px;flex:none}
@@ -251,7 +260,7 @@ body[data-tone=grey] .crop{--field:var(--off)}
   .invite .disc{width:340px;right:-90px;top:70px}
 }
 .still .once{animation:none}
-@media(prefers-reduced-motion:reduce){.turn,.once{animation:none}*{transition:none!important}}
+@media(prefers-reduced-motion:reduce){.turn,.vinyl,.once{animation:none}*{transition:none!important}}
 .buzz{--face:var(--light)}.buzz:disabled,.buzz:active,.buzz.down{--face:var(--dark)}.lbz button{--face:var(--disc)}.lbz button:hover,.lbz button:active,.lbz button:disabled{--face:var(--paper)}
 .mk.inv .bg{fill:currentColor}.mk.inv line{stroke:var(--face)}.mk.inv .hole{fill:var(--face)}
 .phone .crop.sm{height:132px}
@@ -7361,8 +7370,8 @@ function toast(m){toastMsg=m;clearTimeout(toastT);toastT=setTimeout(()=>{toastMs
 const LINES={two:'<line x1="-33" y1="-94.4" x2="-33" y2="0"/><line x1="33" y1="-94.4" x2="33" y2="0"/>',
   up:'<line x1="0" y1="-100" x2="0" y2="0"/>',side:'<line x1="0" y1="0" x2="100" y2="0"/>',
   play:'<line x1="0" y1="-100" x2="0" y2="-23"/>',rim:'<line x1="0" y1="-100" x2="0" y2="-50"/>',
-  // buzzer: the hand stays on the outer ring, outside the black plate that carries the sign
-  buzz:'<circle class="plate" r="61"/><line x1="0" y1="-100" x2="0" y2="-61"/>',
+  // buzzer: the hand stays on the outer ring, outside the record that carries the sign
+  buzz:'<line x1="0" y1="-100" x2="0" y2="-81"/>',
   rec:'',none:''};
 const HOLE='<circle class="hole" r="50"/><circle class="dotc bg" r="3.4"/>', PIN='<circle class="hole" r="3.4"/>';
 // ---------- the sign: a 1950s neon logo. Glow is stacked strokes, no filters, so it stays cheap next to the moving hand ----------
@@ -7375,6 +7384,7 @@ const NEON=(()=>{
   return `<svg class="neon" viewBox="0 0 200 120" aria-hidden="true" stroke-linecap="round" stroke-linejoin="round">${thin(swoosh,'#19d3e6','#e2fdff',3.4)}${halo(word,'#ff2d6f',1)}<path d="${word}" fill="#fff0f3" stroke="#ff2d6f" stroke-width="3.4"/><g class="star">${thin(star,'#ffc53d','#fff7dc',2.2)}</g></svg><span class="vh">HITTA</span>`;
 })();
 document.querySelector('.logo').innerHTML=NEON;
+const VINYL='<span class="vinyl"></span>';
 // one disc, one hand. hand: css class that moves it (turn, once) or an id the audio clock drives
 function disc(kind,o={}){
   const body=LINES[kind]||'';
@@ -7433,7 +7443,7 @@ function render(){
 }
 function landing(){
   return `<div class="land"><h1 class="vh">HITTA</h1>
-    <div class="pick">${disc('none',{sign:NEON})}<span class="l">Hear it,<br>buzz it,<br>name it.</span></div>
+    <div class="pick">${disc('none',{sign:VINYL+NEON})}<span class="l">Hear it,<br>buzz it,<br>name it.</span></div>
     <button class="pick" data-act="host">${disc('up')}<span class="l">Host a game ${arr()}</span></button>
     <button class="pick" data-act="join">${disc('side')}<span class="l">Join a game ${arr()}</span></button>
     <div class="steps"><p class="lead">One screen plays the music, everyone buzzes on their own phone. Fastest right answer with title and artist takes the point.</p>
@@ -7471,7 +7481,7 @@ function hostMain(){
   } else if(G.mode==='buzz'&&ph==='play'){
     const loc=Object.entries(G.players).filter(([id,p])=>p.local&&id!=='H'),me=G.players.H,ml=G.locked.includes('H');
     h+=`<div class="duo"><div class="rec ${me?'both':''}">${disc('play',{id:'hand',cls:me?'lo':''})}${nowPlaying()}<div class="ctl">${hostControls(s)}${peekBox(s)}</div></div><div>`;
-    if(me)h+=`<button class="buzz" data-act="lbuzz" data-v="H" ${ml?'disabled':''}>${disc('buzz',{id:'hand2'})}<span>${ml?'Locked':NEON}${G.teams?mkOn(me.tm):''}</span></button>`;
+    if(me)h+=`<button class="buzz" data-act="lbuzz" data-v="H" ${ml?'disabled':''}>${disc('buzz',{id:'hand2',sign:VINYL})}<span>${ml?'Locked':NEON}${G.teams?mkOn(me.tm):''}</span></button>`;
     h+=`<div class="side2">${me?`<p class="mute">${ml?'Wrong answer. Wait for the next song.':'Tap or press the space bar to buzz'}</p>`:''}<h2>Waiting for a buzz…</h2>${G.locked.length?`<p class="mute">Locked out: ${G.locked.map(i=>esc(G.players[i]?.n)).join(', ')}</p>`:''}`;
     if(loc.length)h+=`<div class="lbz">${loc.map(([id,p],i)=>`<button data-act="lbuzz" data-v="${id}" ${G.locked.includes(id)?'disabled':''}>${G.teams?mkOn(p.tm):''}${esc(p.n)}${i<9?`<small>${i+1}</small>`:''}</button>`).join('')}</div>`;
     h+=quiet('reveal','Nobody knows it, reveal')+'</div></div></div>';
@@ -7560,7 +7570,7 @@ function playerMain(){
   h+='<div class="mid">'+hear;
   if(g.mode==='buzz'){
     if(ph==='play'){const locked=(g.locked||[]).includes(pid), on=rem&&!PA.blocked&&!PA.mute;
-      h+=`<button id="bz" class="buzz" data-act="buzz" ${locked?'disabled':''}>${disc('buzz',on?{id:'hand'}:{hand:locked?'':'turn'})}<span><b id="bzl">${locked?'Locked':NEON}</b>${g.teams?mkOn(myKey):''}</span></button>
+      h+=`<button id="bz" class="buzz" data-act="buzz" ${locked?'disabled':''}>${disc('buzz',{...(on?{id:'hand'}:{hand:locked?'':'turn'}),sign:VINYL})}<span><b id="bzl">${locked?'Locked':NEON}</b>${g.teams?mkOn(myKey):''}</span></button>
       ${on?nowPlaying():''}<p>${locked?'Wrong answer. Wait for the next song.':'Know it? Smash the button!'}</p><div class="end">${rem&&!PA.blocked?quiet('pmute',PA.mute?'Sound off on this phone. Turn on':'Sound on this phone. Mute'):''}${quiet('pskip','Nobody knows it, reveal')}</div>`;}
     if(ph==='answer'){
       if(g.buzz===pid){
