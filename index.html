@@ -596,7 +596,7 @@ function hostMain(){
   }
   if(G.mode==='buzz'){
     if(ph==='play'){const loc=Object.entries(G.players).filter(([id,p])=>p.local&&id!=='H'),me=G.players.H,ml=G.locked.includes('H');
-      if(me)h+=`<button class="buzz" data-act="lbuzz" data-v="H" ${ml?'disabled':''} style="${G.teams?`box-shadow:0 16px 0 #6d0b03,0 0 0 8px ${TM[me.tm].c}`:''}">${ml?'Locked':'BUZZ'}</button><p class="mute">${ml?'Wrong answer. Wait for the next song.':'Tap or press the space bar to buzz'}</p>`;
+      if(me)h+=`<button class="buzz" data-act="lbuzz" data-v="H" ${ml?'disabled':''} style="${G.teams?`box-shadow:0 16px 0 #6d0b03,0 0 0 8px ${TM[me.tm].c}`:''}">${ml?'Locked':'HITA'}</button><p class="mute">${ml?'Wrong answer. Wait for the next song.':'Tap or press the space bar to buzz'}</p>`;
       h+=`<h2 style="margin-top:12px">Waiting for a buzz…</h2>${G.locked.length?`<p class="mute">Locked out: ${G.locked.map(i=>esc(G.players[i]?.n)).join(', ')}</p>`:''}`;
       if(loc.length)h+=`<div class="lbz">${loc.map(([id,p],i)=>`<button data-act="lbuzz" data-v="${id}" style="background:${G.teams?TM[p.tm].c:'#fff'}" ${G.locked.includes(id)?'disabled':''}>${esc(p.n)}${i<9?` <span class="mute">(${i+1})</span>`:''}</button>`).join('')}</div>`;
       h+=`<p style="margin-top:14px"><button class="ghost" style="color:#fff" data-act="reveal">Nobody knows it, reveal</button></p>`;}
@@ -688,7 +688,7 @@ function playerMain(){
   if(ph==='reveal'||ph==='over'){h+=reveal(g.song||{},g.res,g);return h+(ph==='reveal'?'<p><button class="big go2" data-act="pnext">Next song</button></p>':'')+'</div>'}
   if(g.mode==='buzz'){
     if(ph==='play'){const locked=(g.locked||[]).includes(pid);
-      h+=`<div class="eq on"><i></i><i></i><i></i><i></i><i></i></div><button id="bz" class="buzz" data-act="buzz" ${locked?'disabled':''} style="${tc?`box-shadow:0 16px 0 #6d0b03,0 0 0 8px ${tc}`:''}">${locked?'Locked':'BUZZ'}</button><p>${locked?'Wrong answer. Wait for the next song.':'Know it? Smash the button!'}</p><p><button class="ghost" style="color:#fff" data-act="pskip">Nobody knows it, reveal</button></p>`;}
+      h+=`<div class="eq on"><i></i><i></i><i></i><i></i><i></i></div><button id="bz" class="buzz" data-act="buzz" ${locked?'disabled':''} style="${tc?`box-shadow:0 16px 0 #6d0b03,0 0 0 8px ${tc}`:''}">${locked?'Locked':'HITA'}</button><p>${locked?'Wrong answer. Wait for the next song.':'Know it? Smash the button!'}</p><p><button class="ghost" style="color:#fff" data-act="pskip">Nobody knows it, reveal</button></p>`;}
     if(ph==='answer'){
       if(g.buzz===pid){
         h+=`<h2 class="flash" style="font-size:32px">You were first!</h2>${g.ans?`<div class="typed">Sent: <b>${esc(g.ans.t)}</b> by <b>${esc(g.ans.a)}</b><br><span class="mute">The host is checking…</span></div>`:
