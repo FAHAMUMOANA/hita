@@ -433,6 +433,7 @@ function preview(s){const k=s.t+'|'+s.a;if(!prevCache.has(k))prevCache.set(k,itu
   const best=rs.find(x=>okTitle(x.trackName,s.t)&&okArtist(x.artistName,s.a))||rs.find(x=>okArtist(x.artistName,s.a))||null;
   return best?best.previewUrl:null}).catch(e=>{prevCache.delete(k);throw e}));return prevCache.get(k)}
 const inApp=()=>!!G;
+const anyRemote=()=>!!G&&(G.ev||Object.values(G.players).some(p=>p.rm&&!p.local));
 const clipCache=new Map();
 function clipUrl(asset){
   if(!/^[A-Za-z0-9_-]{8,64}$/.test(asset||''))return Promise.resolve(null);
@@ -441,9 +442,9 @@ function clipUrl(asset){
 }
 function startAudio(){
   if(G.src==='deck'){const s=G.song,n=G.n;aud.pause();H.noPrev=0;
-    preview(s).then(u=>{if(G.n!==n)return;if(!u){H.noPrev=n;render();return}aud.onloadedmetadata=null;aud.src=u;aud.load();
+    preview(s).then(u=>{if(G.n!==n)return;if(!u){H.noPrev=n;toast('No preview found for this song. Tap Next song or play it on Spotify.');render();return}aud.onloadedmetadata=null;aud.src=u;aud.load();
       const go=()=>{if(G.n===n&&G.phase!=='answer')aud.play().catch(()=>toast('Tap Play to start the song.'))};
-      if(G.ev){G.pu=u;G.pst=Date.now()+2500;sync();setTimeout(go,2500)}else go()}).catch(()=>{H.noPrev=n;render()});return}
+      if(anyRemote()){G.pu=u;G.pst=Date.now()+2500;sync();setTimeout(go,2500)}else go()}).catch(()=>{H.noPrev=n;toast('Could not reach iTunes for the song preview. Check the internet connection or an ad blocker.');render()});return}
   if(G.src==='lib'){const s=LIB[G.song.i];if(!s)return;const n=G.n;aud.pause();
     clipUrl(s.asset).then(u=>{if(G.n!==n||!u)return;aud.onloadedmetadata=null;aud.src=u;aud.play().catch(()=>toast('Tap Play to start the song.'))}).catch(()=>toast('Could not load this song. Tap Next song.'));return}
   if(G.src!=='files')return; const f=H.files[G.song.i]; if(!f)return;
@@ -497,6 +498,7 @@ const ACT={
   phear(){PA.blocked=false;PA.started=true;const g=HG;try{const late=(Date.now()-(+g.pst||0))/1000;if(late>0&&late<28)aud.currentTime=late}catch(e){}aud.play().catch(()=>{PA.blocked=true});render()},
   pmute(){PA.mute=!PA.mute;if(PA.mute){aud.pause();PA.u=null}else{unlockAudio();PA.u=null;syncAudio()}render()},
   ev(v){G.ev=v==='1';sync()},
+  rm(v){const p=G.players[v];if(p&&!G.ev){p.rm=!p.rm;sync()}},
   pskip(){sendAct({k:'skip'})},
   leave(){ACT.home()}
 };
@@ -505,8 +507,8 @@ function sendAct(a){ if(!R||!HG)return; R.presence({act:{...a,id:Date.now(),n:HG
 // what everyone else sees
 function pub(){
   const show=G.phase==='reveal'||G.phase==='over';
-  const pl={};for(const id in G.players){const p=G.players[id];pl[id]={n:p.n,tm:p.tm,s:p.s,on:p.on?1:0}}
-  let o={v:1,code:G.code,mode:G.mode,teams:G.teams,target:G.target,phase:G.phase,n:G.n,players:pl,ts:G.ts,buzz:G.buzz,locked:G.locked,ans:G.ans,res:G.res,win:G.win,turn:G.turn,src:G.src,song:show&&G.song?{t:G.song.t,a:G.song.a,y:G.song.y}:null,lines:G.mode==='timeline'?G.lines:{},ev:!!G.ev,pu:G.ev&&G.pu&&/play|answer|reveal/.test(G.phase)?G.pu:null,pst:G.pst||0};
+  const pl={};for(const id in G.players){const p=G.players[id];pl[id]={n:p.n,tm:p.tm,s:p.s,on:p.on?1:0,rm:p.rm?1:0}}
+  let o={v:1,code:G.code,mode:G.mode,teams:G.teams,target:G.target,phase:G.phase,n:G.n,players:pl,ts:G.ts,buzz:G.buzz,locked:G.locked,ans:G.ans,res:G.res,win:G.win,turn:G.turn,src:G.src,song:show&&G.song?{t:G.song.t,a:G.song.a,y:G.song.y}:null,lines:G.mode==='timeline'?G.lines:{},ev:!!G.ev,pu:anyRemote()&&G.pu&&/play|answer|reveal/.test(G.phase)?G.pu:null,pst:G.pst||0};
   if(JSON.stringify(o).length>3600){o.lines=G.turn?{[G.turn]:G.lines[G.turn]}:{};o.cnt=Object.fromEntries(Object.entries(G.lines).map(([k,v])=>[k,v.length]))}
   if(JSON.stringify(o).length>3800){for(const id in o.players)o.players[id].n=o.players[id].n.slice(0,10)}
   return o;
@@ -527,12 +529,12 @@ function playerPeers(peers){
   }
   syncAudio();render();
 }
-const SILENT='data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA=';
+const SILENT='data:audio/wav;base64,UklGRmQGAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YUAGAACAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICA';
 const PA={u:null,blocked:false,started:false,mute:false,t:0};
 function unlockAudio(){try{aud.src=SILENT;aud.play().catch(()=>{})}catch(e){}}
 function syncAudio(){
   if(role!=='player')return; const g=HG;
-  const ok=g&&g.ev&&typeof g.pu==='string'&&/^https:\/\/[a-z0-9.-]+\.(apple\.com|mzstatic\.com)\//i.test(g.pu)&&!PA.mute;
+  const ok=g&&(g.ev||g.players?.[pid]?.rm)&&typeof g.pu==='string'&&/^https:\/\/[a-z0-9.-]+\.(apple\.com|mzstatic\.com)\//i.test(g.pu)&&!PA.mute;
   if(!ok){if(PA.u){aud.pause();PA.u=null}return}
   if(PA.u!==g.pu){PA.u=g.pu;PA.blocked=false;PA.started=false;clearTimeout(PA.t);aud.src=g.pu;aud.load();
     const go=()=>{if(PA.u!==g.pu||HG?.phase==='answer')return;const late=(Date.now()-(+g.pst||0))/1000;try{if(late>.3&&late<28)aud.currentTime=late}catch(e){}
@@ -663,7 +665,7 @@ function setup(){
    <button class="opt ${G.teams?'sel':''}" data-act="teams" data-v="1"><b>Teams</b>Players pick a team when they join.</button></div>
   <h3>${G.mode==='timeline'?'Cards to win':'Points to win'}</h3><div class="row">${(G.mode==='timeline'?[5,8,10]:[5,10,15,20]).map(n=>`<button class="pill ${G.target===n?'sel':''}" data-act="target" data-v="${n}">${n}</button>`).join('')}</div>
   <h3>Where are you playing?</h3><div class="grid2">
-   <button class="opt ${!G.ev?'sel':''}" data-act="ev" data-v="0"><b>Same room</b>The song plays only on this screen.</button>
+   <button class="opt ${!G.ev?'sel':''}" data-act="ev" data-v="0"><b>Same room</b>The song plays on this screen. Tap a player's "In the room" button below to make just them remote.</button>
    <button class="opt ${G.ev?'sel':''}" data-act="ev" data-v="1"><b>Different places</b>The song plays on every phone at the same moment.</button></div>
   ${G.ev&&G.src!=='deck'?'<p class="mute">Playing everywhere works with the hit list. Your own files only play on this screen.</p>':''}
   <h3>Music</h3><div class="grid2">
@@ -677,7 +679,7 @@ function setup(){
   <div style="text-align:center;background:var(--bg);color:#fff;border-radius:18px;padding:14px;margin-bottom:12px"><div class="mute" style="color:#fff">Friends open this page on their phone, tap Join and enter</div><div class="code">${esc(G.code)}</div>
    ${live?'':`<div class="mute" style="color:#fff">${roomState==='wait'?'Connecting to the live room…':'No connection to the game server. You can still play on this device by adding players below.'}</div>`}
    <button class="ghost" style="color:#fff;min-height:36px;padding:4px 12px;margin-top:6px" data-act="newcode">New code</button></div>
-  ${pl.length?pl.map(([id,p])=>`<div class="pl ${p.on?'':'off'}">${G.teams?sw(TM[p.tm].c):''}<span class="n">${esc(p.n)}</span>${p.local?`<span class="tag">this screen</span>`:p.on?'':'<span class="tag">away</span>'}${p.local&&G.teams?`<button class="pill" data-act="ltm" data-v="${id}">Switch team</button>`:''}<button class="pill" data-act="kick" data-v="${id}" aria-label="Remove ${esc(p.n)}">✕</button></div>`).join(''):'<p class="mute">Nobody yet.</p>'}
+  ${pl.length?pl.map(([id,p])=>`<div class="pl ${p.on?'':'off'}">${G.teams?sw(TM[p.tm].c):''}<span class="n">${esc(p.n)}</span>${p.local?`<span class="tag">this screen</span>`:`${p.on?'':'<span class="tag">away</span>'}<button class="pill ${G.ev||p.rm?'sel':''}" data-act="rm" data-v="${id}" ${G.ev?'disabled':''}>${G.ev||p.rm?'🔊 Remote':'In the room'}</button>`}${p.local&&G.teams?`<button class="pill" data-act="ltm" data-v="${id}">Switch team</button>`:''}<button class="pill" data-act="kick" data-v="${id}" aria-label="Remove ${esc(p.n)}">✕</button></div>`).join(''):'<p class="mute">Nobody yet.</p>'}
   <form id="lform" class="row" style="margin-top:8px"><input id="lname" maxlength="20" placeholder="Your name, if you play on this screen too" style="flex:1"><button type="submit">Add</button></form>
   <p class="mute">Playing on this screen too? Add your name. You buzz with your name button (or keys 1 to 9) and type your answer here.</p>
   <div class="row" style="margin-top:18px"><button class="big go" data-act="start">Start the game</button><button class="ghost" data-act="home">Back</button></div></div>`;
@@ -703,7 +705,7 @@ function playerMain(){
   if(roomState==='none')return `<div class="panel"><h2>Can't connect</h2><p>${esc(joinErr||'No connection to the game server. Check the internet connection.')}</p><button data-act="home">Back</button></div>`;
   if(!HG)return `<div class="stage"><div class="disc spin"><div class="lab"><span>…</span></div></div><h2>Looking for game ${esc(P.code)}…</h2><p class="mute">Make sure the code matches the host screen.</p><button class="ghost" style="color:#fff" data-act="home">Change code</button></div>`;
   const g=HG, ph=g.phase, myKey=g.teams?(me?.tm||P.team):pid, tc=g.teams?TM[myKey]?.c:null;
-  let h=`<div class="stage"><p class="mute">${esc(P.name)}${g.teams?` · ${esc(TM[myKey]?.n)}`:''}${ph!=='lobby'?` · Song ${g.n}`:''}</p>`;
+  let h=`<div class="stage"><p class="mute">${esc(P.name)}${g.teams?` · ${esc(TM[myKey]?.n)}`:''}${ph!=='lobby'?` · Song ${g.n}`:''}${g.ev||g.players?.[pid]?.rm?'':' · Music plays on the host screen'}</p>${(g.ev||g.players?.[pid]?.rm)&&PA.blocked&&/play|reveal/.test(ph)?`<p><button class="big go2" data-act="phear">🔊 Tap to hear the song</button></p>`:''}`;
   if(ph==='lobby'){
     h+=`<div class="disc spin"><div class="lab"><span>♪</span></div></div><h2>You're in! Waiting for the host to start.</h2>`;
     if(g.teams)h+=`<p>Pick your team</p><div class="row c">${TEAMS.map(t=>`<button class="pill ${P.team===t.id?'sel':''}" data-act="pteam" data-v="${t.id}">${sw(t.c)} ${esc(t.n)}</button>`).join('')}</div>`;
@@ -712,7 +714,7 @@ function playerMain(){
   if(ph==='reveal'||ph==='over'){h+=reveal(g.song||{},g.res,g);return h+(ph==='reveal'?'<p><button class="big go2" data-act="pnext">Next song</button></p>':'')+'</div>'}
   if(g.mode==='buzz'){
     if(ph==='play'){const locked=(g.locked||[]).includes(pid);
-      h+=`<div class="eq on"><i></i><i></i><i></i><i></i><i></i></div><button id="bz" class="buzz" data-act="buzz" ${locked?'disabled':''} style="${tc?`box-shadow:0 16px 0 #6d0b03,0 0 0 8px ${tc}`:''}">${locked?'Locked':'HITA'}</button>${g.ev?(PA.blocked?`<p><button class="big go2" data-act="phear">Tap to hear the song</button></p>`:`<p><button class="ghost" style="color:#fff" data-act="pmute">${PA.mute?'Sound off on this phone. Turn on':'Sound on this phone. Mute'}</button></p>`):''}<p>${locked?'Wrong answer. Wait for the next song.':'Know it? Smash the button!'}</p><p><button class="ghost" style="color:#fff" data-act="pskip">Nobody knows it, reveal</button></p>`;}
+      h+=`<div class="eq on"><i></i><i></i><i></i><i></i><i></i></div><button id="bz" class="buzz" data-act="buzz" ${locked?'disabled':''} style="${tc?`box-shadow:0 16px 0 #6d0b03,0 0 0 8px ${tc}`:''}">${locked?'Locked':'HITA'}</button>${g.ev||g.players?.[pid]?.rm?(PA.blocked?'':`<p><button class="ghost" style="color:#fff" data-act="pmute">${PA.mute?'Sound off on this phone. Turn on':'Sound on this phone. Mute'}</button></p>`):''}<p>${locked?'Wrong answer. Wait for the next song.':'Know it? Smash the button!'}</p><p><button class="ghost" style="color:#fff" data-act="pskip">Nobody knows it, reveal</button></p>`;}
     if(ph==='answer'){
       if(g.buzz===pid){
         h+=`<h2 class="flash" style="font-size:32px">You were first!</h2>${g.ans?`<div class="typed">Sent: <b>${esc(g.ans.t)}</b> by <b>${esc(g.ans.a)}</b><br><span class="mute">The host is checking…</span></div>`:
@@ -728,6 +730,7 @@ function playerMain(){
 
 // ---------- events ----------
 document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b||b.disabled)return;const f=ACT[b.dataset.act];if(f){e.preventDefault();f(b.dataset.v,b)}});
+document.addEventListener('pointerdown',()=>{if(role==='player'&&PA.blocked&&PA.u&&HG&&/play|reveal/.test(HG.phase))ACT.phear()},true);
 document.addEventListener('submit',e=>{e.preventDefault();const id=e.target.id;
   if(id==='jform')doJoin();
   if(id==='lform')ACT.addlocal();
