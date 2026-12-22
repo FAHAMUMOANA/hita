@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Hit Race</title>
-<meta name="description" content="Hit Race is a multiplayer song guessing party game. One screen plays the music while friends buzz in on their own phones to name the song title and artist; the fastest correct answer wins the point, solo or in teams. A timeline mode has teams place each song in the right year, like a music history card game. Black, white and grey throughout, built from circles that work as record, clock and buzzer.">
+<title>HITTA</title>
+<meta name="description" content="HITTA is a multiplayer song guessing party game. One screen plays the music while friends buzz in on their own phones to name the song title and artist; the fastest correct answer wins the point, solo or in teams. A timeline mode has teams place each song in the right year, like a music history card game. Black, white and grey throughout, built from circles that work as record, clock and buzzer.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Hit Race">
+<meta property="og:title" content="HITTA">
 <meta property="og:description" content="You're invited to a song guessing game. Tap, type your name and play.">
 <meta name="theme-color" content="#f2f2f2">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -67,7 +67,7 @@ input::placeholder{color:var(--soft);opacity:1;font-size:16px}
 
 /* ---------- header ---------- */
 claude-header{display:flex;align-items:center;height:var(--head);margin:0 var(--pad);border-bottom:1px solid var(--rule);font-size:15px;position:relative;z-index:2}
-.logo{font-weight:500;letter-spacing:.01em;text-transform:uppercase;margin-right:auto;white-space:nowrap}
+.logo{background:#141414;padding:5px 12px;width:98px;margin-right:auto;flex:none;position:relative}
 #hdr,#hdr>span{display:flex;align-items:center;gap:clamp(14px,2vw,28px)}
 .chip{display:flex;align-items:center;gap:8px;white-space:nowrap}
 .dot{width:8px;height:8px;border-radius:50%;border:1px solid var(--ink)}.dot.ok{background:var(--ink)}
@@ -85,6 +85,9 @@ claude-header{display:flex;align-items:center;height:var(--head);margin:0 var(--
 .disc::after{content:"";position:absolute;inset:0;border-radius:50%;background:var(--paper);-webkit-mask:var(--grain) 0 0/150px;mask:var(--grain) 0 0/150px;opacity:.15;pointer-events:none}
 .turn{animation:turn 30s linear infinite}.turn.f{animation-duration:5s}
 @keyframes turn{to{transform:rotate(360deg)}}
+.neon{display:block;width:100%;height:auto;overflow:visible}
+.plate{fill:var(--black)}
+.disc>.neon{inset:auto;left:14%;top:28%;width:72%;height:auto;z-index:1}
 .once{animation:turn 1.3s cubic-bezier(.6,0,.15,1)}
 .mk{width:22px;height:22px;flex:none}
 
@@ -160,7 +163,9 @@ button.rise:active{--disc:var(--black);color:var(--off)}
 .foot{border-top:1px solid var(--rule);padding-top:4px}
 .buzz{position:relative;aspect-ratio:1;border:0;border-radius:50%;padding:0;background:none!important;display:grid;place-items:center;font-size:22px;font-weight:500;letter-spacing:.04em;color:var(--on);user-select:none;-webkit-user-select:none}
 .buzz .disc{position:absolute;inset:0;width:100%!important}
-.buzz>span{position:absolute;z-index:1;top:62%;display:grid;justify-items:center;gap:12px}
+.buzz>span:not(.disc){position:absolute;z-index:1;top:50%;left:50%;width:49%;transform:translate(-50%,-50%);color:var(--white);display:grid;justify-items:center;gap:12px}
+.buzz .mk{--face:var(--black)}
+.buzz b{display:block;width:100%;text-align:center}
 .buzz:active:not(:disabled),.buzz.down{--disc:var(--dark);--on:var(--white);color:var(--white)}
 .buzz:disabled{--disc:var(--dark);--on:var(--white);color:var(--white)}
 .buzz:focus-visible{outline-offset:5px}
@@ -259,7 +264,7 @@ body[data-tone=neg] .say>h2{font-size:clamp(26px,2.5vw,32px)}body[data-tone=neg]
 </style>
 </head>
 <body>
-<claude-header><div class="logo">Hit Race</div><span id="hdr"></span></claude-header>
+<claude-header><div class="logo">HITTA</div><span id="hdr"></span></claude-header>
 <main id="app"><section><p>Loading the jukebox…</p></section></main>
 <audio id="aud" preload="auto"></audio>
 <script>
@@ -7228,7 +7233,7 @@ const ACT={
   async invite(){
     const url=location.origin+location.pathname+'#join='+(role==='host'?G.code:P.code);
     if(navigator.share&&matchMedia('(pointer:coarse)').matches){
-      try{await navigator.share({title:'Hit Race',text:'Play Hit Race with me! Tap the link and type your name.',url});return}catch(e){if(e.name==='AbortError')return}
+      try{await navigator.share({title:'HITTA',text:'Play HITTA with me! Tap the link and type your name.',url});return}catch(e){if(e.name==='AbortError')return}
     }
     try{await navigator.clipboard.writeText(url)}catch(e){window.prompt('Copy this invite link:',url);return}
     copied=true;clearTimeout(copiedT);copiedT=setTimeout(()=>{copied=false;render()},2500);render();
@@ -7356,12 +7361,24 @@ function toast(m){toastMsg=m;clearTimeout(toastT);toastT=setTimeout(()=>{toastMs
 const LINES={two:'<line x1="-33" y1="-94.4" x2="-33" y2="0"/><line x1="33" y1="-94.4" x2="33" y2="0"/>',
   up:'<line x1="0" y1="-100" x2="0" y2="0"/>',side:'<line x1="0" y1="0" x2="100" y2="0"/>',
   play:'<line x1="0" y1="-100" x2="0" y2="-23"/>',rim:'<line x1="0" y1="-100" x2="0" y2="-50"/>',
+  // buzzer: the hand stays on the outer ring, outside the black plate that carries the sign
+  buzz:'<circle class="plate" r="61"/><line x1="0" y1="-100" x2="0" y2="-61"/>',
   rec:'',none:''};
 const HOLE='<circle class="hole" r="50"/><circle class="dotc bg" r="3.4"/>', PIN='<circle class="hole" r="3.4"/>';
+// ---------- the sign: a 1950s neon logo. Glow is stacked strokes, no filters, so it stays cheap next to the moving hand ----------
+const NEON=(()=>{
+  const word='M98.3 79.8Q96.8 78.4 96.5 76Q96.5 75.9 96.5 75.7Q96.3 75.9 96.1 76Q93.5 78.9 90.6 80.8Q87.7 82.7 84.6 83.1Q81.3 83.5 79.2 82Q77.1 80.6 76.7 77Q76.4 74.5 77 71.9Q77.6 69.3 78.5 67Q79.3 64.7 79.8 63Q79.9 62.4 80.3 61.3Q80.6 60.1 81.1 58.9L82.1 55.9Q82.7 54.6 83.5 54Q84.3 53.4 85.3 53.3Q86.8 53.1 88.1 54Q89.3 54.9 89.5 56.4Q89.5 56.8 89.5 57.2Q89.5 57.5 89.3 57.9Q88.6 59.7 88.1 61.2Q87.7 62.6 87.1 64.2Q86.7 65.4 86.1 67.2Q85.4 69 85 70.9Q84.5 72.7 84.7 74Q84.8 75.1 85.4 75.4Q86 75.7 87.1 75.6Q88.7 75.4 90.5 74.1Q92.4 72.8 94 71.1Q95.7 69.4 97.1 67.6Q97.8 66.7 98.3 66L101.3 57.2L99.6 57.4Q97.3 57.7 96.3 57.1Q95.4 56.4 95.3 55.5Q95.2 54.6 96.1 53.2Q97 51.9 98.8 51.7L103.2 51.1L109.7 33Q110.4 31.3 111.5 30.5Q112.6 29.7 113.9 29.5Q115.1 29.4 116.2 29.9Q117.3 30.4 117.5 31.9Q117.6 32.7 117.4 33.6Q117.1 34.4 116.7 35.5Q116.2 36.8 115.3 39Q114.5 41.2 113.2 44.3L110.9 50.2L124.8 48.5L131.3 30.3Q131.9 28.7 133 27.9Q134.1 27 135.4 26.9Q136.7 26.7 137.8 27.3Q138.9 27.8 139 29.3Q139.1 30.1 138.9 30.9Q138.6 31.8 138.2 32.9Q137.7 34.2 136.9 36.4Q136 38.6 134.7 41.7L132.5 47.5L145.8 45.9Q147.7 45.7 149 46Q149.1 46 149.2 46.1Q152.5 43.6 157.1 43.1Q158.8 42.8 160.2 43.1Q161.6 43.4 162.7 43.8Q163.2 44.1 163.7 44.4Q164.2 44.7 164.7 45L166 44.2Q166.6 43.8 167.3 43.5Q167.9 43.2 168.4 43.1Q170 42.9 171 43.7Q172.1 44.4 172.2 45.4Q172.3 45.8 172.3 45.9Q172.1 47.1 171.6 49.1Q171.1 51.2 170.5 53.8Q170 56.3 169.7 58.5Q169.3 60.8 169.5 62.2Q169.7 63.5 170.2 64.2Q170.7 65 171.6 64.8Q172.8 64.7 174.7 63.1Q176.5 61.5 178.4 59.3Q179.4 58.2 180.5 56.9Q181.6 55.5 182.7 54.1Q183.3 53.5 183.9 53.4Q184.7 53.3 185.3 54Q186 54.8 186.1 55.7Q186.2 56.9 185.6 57.7Q184.1 59.5 182.6 61.4Q181.1 63.3 178.4 66.2Q176 68.7 173.3 70.6Q170.6 72.5 168.4 72.8Q165.5 73.2 163.9 71.1Q162.4 69 162 66.5Q161.8 64.7 162.2 63.2Q160.8 65.6 158.8 68.3Q156.8 71 154.3 72.9Q151.9 74.8 149.1 75.2Q147.7 75.3 145.7 74.8Q143.7 74.3 142 72.7Q140.4 71.1 140 68.1Q139.6 68.5 139.3 68.8Q136.8 71.3 134.4 73.3Q131.9 75.3 129.4 76.6Q126.9 77.9 124.5 78.2Q121.3 78.6 119.8 77.2Q118.3 75.7 118 73.4Q117.9 72.4 118 71.3Q117.9 71.4 117.8 71.5Q115.3 73.9 112.9 75.9Q110.4 77.9 107.9 79.2Q105.4 80.5 102.9 80.8Q99.7 81.2 98.3 79.8ZM23.1 91.8Q21.9 91.5 20.3 89.6Q18.8 87.7 18.5 85.5Q18.3 84 19.2 82.4Q19.6 81.8 20.3 80.6Q21 79.5 22.3 79.3Q22.8 79.3 23.3 79.5Q23.9 79.8 24.5 81Q25.2 82.2 26.1 83.3Q26.9 84.4 28 84.3Q29.1 84.1 30.1 83.1Q31.1 82.2 32.1 80.5Q33.1 78.9 34 76.7Q34.9 74.5 35.8 71.9Q34.4 71.6 33.8 70.9Q33.2 70.2 33.1 69.4Q33 68.4 34.3 67.3Q35.7 66.3 37.6 66Q38.6 62.4 39.5 58.2Q40.4 54 41.2 50Q42 45.9 42.5 42.9Q43.4 37.4 44 34Q44.5 30.5 44.6 29.7Q44.8 28.4 45.6 27.7Q46.5 27 47.5 26.9Q49.1 26.7 50.1 27.6Q51.1 28.6 51.4 31.3L51.5 31.9L51.5 32.7Q51.6 34.3 51.3 37.7Q51.1 41.1 50.5 45.3Q49.8 49.6 48.9 54.6Q47.9 59.6 46.4 64.8Q48.7 64.5 50.9 64.3Q53.1 64 55.8 63.7Q58.5 63.4 62.4 63.1L62.5 63.1Q62.6 63.1 62.6 63.1Q65.3 55.1 67.7 48.1Q70.1 41 72.1 35.7Q73.9 31 75.7 27.6Q77.5 24.1 79 23.9Q81.9 23.5 82.2 26Q82.2 26.6 82.2 27.1Q82.1 27.6 81.9 28.2Q81.2 30.9 80 34.8Q78.9 38.8 77.4 43.4Q76 48.1 74.5 53Q73 57.9 71.7 62.4Q73 62.5 73.8 62.8Q74.6 63.2 74.7 63.9Q74.8 64.8 74 65.7Q73.2 66.6 71 67L70.6 67L70.3 67.1Q68.9 71.8 67.8 75.4Q66.7 79 66 80.6Q65 83.2 63.1 84.7Q61.3 86.3 59.4 86.5Q58.1 86.6 57.2 86.1Q56.2 85.6 56.1 84.4Q56 83.3 56.4 81.8L60.8 68.7L44.4 71.2Q43 75.3 41.2 79.1Q39.4 82.8 37.3 85.6Q35.2 88.5 32.7 90.3Q30.2 92.1 27.4 92.5Q25.2 92.8 23.1 91.8ZM119.1 54.8 108.9 56.1 106.8 62.1 104.9 67.6Q104.5 68.6 104.2 70Q103.9 71.3 104 72.3Q104.2 73.5 105.3 73.4Q106.6 73.2 108.7 71.9Q110.7 70.5 113 68.6Q115.3 66.7 117.4 64.7Q119 63.1 120.4 61.6L122.9 54.6L121.1 54.8Q119.9 54.9 119.1 54.8ZM144.1 51.7 130.5 53.4 128.3 59.5 126.4 65Q126 66 125.7 67.3Q125.4 68.7 125.5 69.7Q125.7 70.9 126.8 70.8Q128.1 70.6 130.2 69.2Q132.3 67.8 134.5 66Q136.8 64.1 138.9 62Q139.8 61.2 140.6 60.3Q141.3 57 143 53.7Q143.5 52.7 144.1 51.7ZM154.6 65.5Q156.3 63.6 157.9 61.1Q159.6 58.4 160.6 56.3Q161.5 54.2 161.4 53.5Q161.2 51.9 159.3 51.2Q157.4 50.5 156 50.7Q153.5 51 151.4 52.9Q149.3 54.8 148.2 57.5Q147.1 60.3 147.5 63Q147.6 64.6 148.4 66.2Q149.3 67.9 151.5 67.6Q152.8 67.4 154.6 65.5ZM86.9 48.1Q85.8 47.4 85.5 46.1Q85.2 44.2 86.4 42.2Q87.6 40.2 90.4 39.8Q92.7 39.5 93.8 40.3Q94.8 41.1 95 42.5Q95.2 44.1 94.2 46.1Q93.3 48.1 90.5 48.5Q88 48.8 86.9 48.1Z',
+    swoosh='M20 108C62 93 124 85 186 83C164 89 140 95 118 103',
+    star='M181.5 21.0L191.0 21.0M180.5 23.5L183.5 26.5M178.0 24.5L178.0 34.0M175.5 23.5L172.5 26.5M174.5 21.0L165.0 21.0M175.5 18.5L172.5 15.5M178.0 17.5L178.0 8.0M180.5 18.5L183.5 15.5';
+  const halo=(d,c,k)=>`<g fill="none" stroke="${c}">${[[28,.022],[24,.026],[20,.03],[17,.036],[14,.044],[11,.054],[8.5,.07],[6,.1]].map(([w,o])=>`<path d="${d}" stroke-width="${w*k}" opacity="${o}"/>`).join('')}</g>`;
+  const thin=(d,c,core,w)=>`${halo(d,c,.7)}<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}"/><path d="${d}" fill="none" stroke="${core}" stroke-width="${w*.4}"/>`;
+  return `<svg class="neon" viewBox="0 0 200 120" aria-hidden="true" stroke-linecap="round" stroke-linejoin="round">${thin(swoosh,'#19d3e6','#e2fdff',3.4)}${halo(word,'#ff2d6f',1)}<path d="${word}" fill="#fff0f3" stroke="#ff2d6f" stroke-width="3.4"/><g class="star">${thin(star,'#ffc53d','#fff7dc',2.2)}</g></svg><span class="vh">HITTA</span>`;
+})();
+document.querySelector('.logo').innerHTML=NEON;
 // one disc, one hand. hand: css class that moves it (turn, once) or an id the audio clock drives
 function disc(kind,o={}){
   const body=LINES[kind]||'';
-  return `<span class="disc ${o.cls||''}" aria-hidden="true"><svg viewBox="-100 -100 200 200"><circle class="bg" r="100"/>${body?`<g class="hand ${o.hand||''}" ${o.id?`id="${o.id}"`:''} ${o.at!=null?`style="transform:rotate(${o.at}deg)"`:''}>${body}</g>`:''}${kind==='rim'||kind==='rec'?HOLE:kind==='play'?PIN:''}</svg></span>`;
+  return `<span class="disc ${o.cls||''}" aria-hidden="true"><svg viewBox="-100 -100 200 200"><circle class="bg" r="100"/>${body?`<g class="hand ${o.hand||''}" ${o.id?`id="${o.id}"`:''} ${o.at!=null?`style="transform:rotate(${o.at}deg)"`:''}>${body}</g>`:''}${kind==='rim'||kind==='rec'?HOLE:kind==='play'?PIN:''}</svg>${o.sign||''}</span>`;
 }
 const MARK={sun:LINES.two,sky:LINES.up,mint:LINES.side,pink:'<circle class="hole" r="46"/>'};
 const mk=id=>`<svg class="mk" viewBox="-100 -100 200 200" aria-hidden="true"><circle class="bg" r="100"/>${MARK[id]||''}</svg>`;
@@ -7386,9 +7403,10 @@ function tone(){
 // the hand of the record is the clock of the clip
 let viewKey='',songKey='',songT0=0;
 function clock(){
-  const h=$('hand'),b=$('bar'),c=$('clk');
+  const h=$('hand'),h2=$('hand2'),b=$('bar'),c=$('clk');
   if(h||b){const d=aud.duration,ok=isFinite(d)&&d>1,f=ok?Math.min(1,aud.currentTime/d):0,s=ok?Math.floor(aud.currentTime):0;
     if(h)h.style.transform=`rotate(${(f*360).toFixed(2)}deg)`;
+    if(h2)h2.style.transform=`rotate(${(f*360).toFixed(2)}deg)`;
     if(b)b.style.width=(f*100).toFixed(2)+'%';
     if(c){const t=Math.floor(s/60)+':'+String(s%60).padStart(2,'0');if(c.textContent!==t)c.textContent=t}}
   requestAnimationFrame(clock);
@@ -7414,8 +7432,8 @@ function render(){
   if(setHTML(app,h)&&app.getAnimations)for(const a of app.getAnimations({subtree:true}))if(a.animationName==='turn'&&a.effect?.getTiming().iterations===Infinity)a.startTime=songT0;
 }
 function landing(){
-  return `<div class="land"><h1 class="vh">Hit Race</h1>
-    <div class="pick">${disc('two')}<span class="l">Hear it,<br>buzz it,<br>name it.</span></div>
+  return `<div class="land"><h1 class="vh">HITTA</h1>
+    <div class="pick">${disc('none',{sign:NEON})}<span class="l">Hear it,<br>buzz it,<br>name it.</span></div>
     <button class="pick" data-act="host">${disc('up')}<span class="l">Host a game ${arr()}</span></button>
     <button class="pick" data-act="join">${disc('side')}<span class="l">Join a game ${arr()}</span></button>
     <div class="steps"><p class="lead">One screen plays the music, everyone buzzes on their own phone. Fastest right answer with title and artist takes the point.</p>
@@ -7453,7 +7471,7 @@ function hostMain(){
   } else if(G.mode==='buzz'&&ph==='play'){
     const loc=Object.entries(G.players).filter(([id,p])=>p.local&&id!=='H'),me=G.players.H,ml=G.locked.includes('H');
     h+=`<div class="duo"><div class="rec ${me?'both':''}">${disc('play',{id:'hand',cls:me?'lo':''})}${nowPlaying()}<div class="ctl">${hostControls(s)}${peekBox(s)}</div></div><div>`;
-    if(me)h+=`<button class="buzz" data-act="lbuzz" data-v="H" ${ml?'disabled':''}>${disc(ml?'none':'up')}<span>${ml?'Locked':'HITA'}${G.teams?mkOn(me.tm):''}</span></button>`;
+    if(me)h+=`<button class="buzz" data-act="lbuzz" data-v="H" ${ml?'disabled':''}>${disc('buzz',{id:'hand2'})}<span>${ml?'Locked':NEON}${G.teams?mkOn(me.tm):''}</span></button>`;
     h+=`<div class="side2">${me?`<p class="mute">${ml?'Wrong answer. Wait for the next song.':'Tap or press the space bar to buzz'}</p>`:''}<h2>Waiting for a buzz…</h2>${G.locked.length?`<p class="mute">Locked out: ${G.locked.map(i=>esc(G.players[i]?.n)).join(', ')}</p>`:''}`;
     if(loc.length)h+=`<div class="lbz">${loc.map(([id,p],i)=>`<button data-act="lbuzz" data-v="${id}" ${G.locked.includes(id)?'disabled':''}>${G.teams?mkOn(p.tm):''}${esc(p.n)}${i<9?`<small>${i+1}</small>`:''}</button>`).join('')}</div>`;
     h+=quiet('reveal','Nobody knows it, reveal')+'</div></div></div>';
@@ -7542,7 +7560,7 @@ function playerMain(){
   h+='<div class="mid">'+hear;
   if(g.mode==='buzz'){
     if(ph==='play'){const locked=(g.locked||[]).includes(pid), on=rem&&!PA.blocked&&!PA.mute;
-      h+=`<button id="bz" class="buzz" data-act="buzz" ${locked?'disabled':''}>${disc('play',on?{id:'hand'}:{hand:locked?'':'turn'})}<span><b id="bzl">${locked?'Locked':'HITA'}</b>${g.teams?mkOn(myKey):''}</span></button>
+      h+=`<button id="bz" class="buzz" data-act="buzz" ${locked?'disabled':''}>${disc('buzz',on?{id:'hand'}:{hand:locked?'':'turn'})}<span><b id="bzl">${locked?'Locked':NEON}</b>${g.teams?mkOn(myKey):''}</span></button>
       ${on?nowPlaying():''}<p>${locked?'Wrong answer. Wait for the next song.':'Know it? Smash the button!'}</p><div class="end">${rem&&!PA.blocked?quiet('pmute',PA.mute?'Sound off on this phone. Turn on':'Sound on this phone. Mute'):''}${quiet('pskip','Nobody knows it, reveal')}</div>`;}
     if(ph==='answer'){
       if(g.buzz===pid){
