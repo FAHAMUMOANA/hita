@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>HITTA</title>
 <meta name="description" content="HITTA is a multiplayer song guessing party game. One screen plays the music while friends buzz in on their own phones to name the song title and artist; the fastest correct answer wins the point, solo or in teams. A timeline mode has teams place each song in the right year, like a music history card game. Black, white and grey throughout, built from circles that work as record, clock and buzzer.">
 <meta property="og:type" content="website">
@@ -15,7 +15,8 @@
 <style>
 /* ---------- system: six greys, one typeface, one shape ---------- */
 :root{--black:#141414;--white:#fff;--off:#f2f2f2;--light:#d4d4d4;--mid:#999;--dark:#333;
-  --pad:clamp(20px,2.5vw,32px);--head:64px;--grain:url(data:image/png;base64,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)}
+  --pad:clamp(20px,2.5vw,32px);--head:64px;--sv:100vh;--sl:env(safe-area-inset-left,0px);--sr:env(safe-area-inset-right,0px);--sb:env(safe-area-inset-bottom,0px);--grain:url(data:image/png;base64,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)}
+@supports(height:100svh){:root{--sv:100svh}}
 /* the page changes field with the state of the game: off-white, grey or black */
 body{--paper:var(--off);--ink:var(--black);--soft:var(--dark);--rule:var(--dark);--band:var(--light);--disc:var(--black);--on:var(--off);color-scheme:light}
 body[data-tone=grey]{--paper:var(--light);--rule:var(--dark);--band:var(--off);--on:var(--light)}
@@ -67,7 +68,10 @@ input::placeholder{color:var(--soft);opacity:1;font-size:16px}
 
 /* ---------- header ---------- */
 claude-header{display:flex;align-items:center;height:var(--head);margin:0 var(--pad);border-bottom:1px solid var(--rule);font-size:15px;position:relative;z-index:2}
-.logo{background:#141414;padding:5px 12px;width:98px;margin-right:auto;flex:none;position:relative}
+/* the sign hangs straight on the page: no plate, its own light around it */
+.logo{width:100px;margin:4px auto 0 -5px;flex:none;position:relative}
+.logo .neon{filter:drop-shadow(0 0 2px rgba(255,45,111,.55)) drop-shadow(0 0 7px rgba(255,45,111,.5))}
+body:not([data-tone=neg]) .logo .halo{opacity:1.9}
 #hdr,#hdr>span{display:flex;align-items:center;gap:clamp(14px,2vw,28px)}
 .chip{display:flex;align-items:center;gap:8px;white-space:nowrap}
 .dot{width:8px;height:8px;border-radius:50%;border:1px solid var(--ink)}.dot.ok{background:var(--ink)}
@@ -101,7 +105,7 @@ claude-header{display:flex;align-items:center;height:var(--head);margin:0 var(--
 .mk{width:22px;height:22px;flex:none}
 
 /* ---------- page grid ---------- */
-main{display:grid;grid-template-columns:minmax(0,1fr) clamp(280px,26vw,360px);min-height:calc(100vh - var(--head));min-height:calc(100dvh - var(--head))}
+main{display:grid;grid-template-columns:minmax(0,1fr) clamp(280px,26vw,360px);min-height:calc(var(--sv) - var(--head));min-height:calc(100dvh - var(--head))}
 #side{padding:var(--pad);position:relative}
 #side:not(:empty)::before{content:"";position:absolute;left:0;top:var(--pad);bottom:var(--pad);border-left:1px solid var(--rule)}
 section{padding:var(--pad);display:grid}
@@ -111,7 +115,7 @@ section{padding:var(--pad);display:grid}
 
 /* ---------- start page: three discs, two of them are the menu ---------- */
 .land{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:auto 1fr;padding:20px var(--pad) var(--pad)}
-.pick{display:flex;flex-direction:column;justify-content:flex-start;align-items:stretch;gap:20px;padding:0;border:0;width:min(100%,100vh - 330px);width:min(100%,100dvh - 330px);min-width:220px;max-width:100%}
+.pick{display:flex;flex-direction:column;justify-content:flex-start;align-items:stretch;gap:20px;padding:0;border:0;width:min(100%,var(--sv) - 330px);width:min(100%,100dvh - 330px);min-width:220px;max-width:100%}
 .pick .l{display:flex;gap:14px;align-items:center;font-size:15px}
 .pick .disc svg .hand{transition:transform .7s cubic-bezier(.6,0,.15,1)}
 button.pick:not(:disabled):hover,button.pick:not(:disabled):active{background:none}
@@ -128,7 +132,7 @@ button.pick:active .disc{--disc:var(--light);--on:var(--black)}
 .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}
 #jcode{font-size:52px;letter-spacing:.02em;text-transform:uppercase;min-height:72px;line-height:1}
 .join h3{margin:32px 0 4px}
-.rise{--disc:var(--off);--on:var(--black);position:absolute;border:0;border-radius:50%;padding:0;aspect-ratio:1;width:min(50vw,96vh);left:52%;top:18%;background:none!important;display:grid;grid-template-columns:100%;place-items:center;font-size:18px}
+.rise{--disc:var(--off);--on:var(--black);position:absolute;border:0;border-radius:50%;padding:0;aspect-ratio:1;width:min(50vw,calc(var(--sv)*.96));left:52%;top:18%;background:none!important;display:grid;grid-template-columns:100%;place-items:center;font-size:18px}
 .rise .disc{position:absolute;inset:0}
 .rise>span{position:relative;z-index:1;display:flex;gap:20px;align-items:center}
 .rise:focus-visible{outline-offset:-12px}
@@ -160,9 +164,9 @@ button.rise:active{--disc:var(--black);color:var(--off)}
 /* ---------- stage ---------- */
 .stage{display:grid;grid-template-rows:auto 1fr auto;gap:clamp(16px,3vh,28px)}
 .meta{display:flex;flex-wrap:wrap;gap:2px 24px;font-size:15px}
-.duo{--d:min(50%,max(200px,100vh - 436px));display:grid;grid-template-columns:var(--d) minmax(0,1fr);align-content:start}
+.duo{--d:min(50%,max(200px,var(--sv) - 436px));display:grid;grid-template-columns:var(--d) minmax(0,1fr);align-content:start}
 .duo>div{display:grid;align-content:start;gap:20px}
-.duo .buzz{width:min(100%,max(200px,100vh - 436px))}
+.duo .buzz{width:min(100%,max(200px,var(--sv) - 436px))}
 .duo>.rec>.ctl{padding-right:28px}
 .side2{display:grid;gap:4px;justify-items:start;padding-left:4px}
 .ctl .row{gap:0;padding-left:1px}.ctl .row button{margin-left:-1px;min-width:104px}
@@ -185,7 +189,7 @@ button.rise:active{--disc:var(--black);color:var(--off)}
 
 /* split screen: cropped record on a flat field, words on the grid beside it */
 .split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 clamp(24px,4vw,56px)}
-.crop{--field:var(--band);background:var(--field);position:relative;overflow:hidden;overflow:clip;min-height:min(560px,100vh - 250px)}
+.crop{--field:var(--band);background:var(--field);position:relative;overflow:hidden;overflow:clip;min-height:min(560px,var(--sv) - 250px)}
 .crop .disc{position:absolute;width:150%;left:20%;top:50%;transform:translateY(-50%)}
 .crop .hole{fill:var(--field)}.crop .hole+.dotc{fill:var(--disc)}
 body[data-tone=grey] .crop{--field:var(--off)}
@@ -227,32 +231,32 @@ body[data-tone=grey] .crop{--field:var(--off)}
 
 /* ---------- phone ---------- */
 .phone .duo,.phone .split{grid-template-columns:minmax(0,1fr)}
-.phone .buzz,.phone .duo .buzz{width:min(100%,100vh - 330px);justify-self:center;margin:0 auto}
+.phone .buzz,.phone .duo .buzz{width:min(100%,var(--sv) - 330px);justify-self:center;margin:0 auto}
 .phone .mid{display:grid;align-content:start;gap:20px}
-.phone .crop{min-height:0;height:clamp(180px,26vh,260px);margin:0 calc(var(--pad)*-1)}
+.phone .crop{min-height:0;height:clamp(180px,calc(var(--sv)*.26),260px);margin:0 calc(var(--pad)*-1)}
 .phone .crop .disc{width:112%;left:39%}
 .phone .say{align-content:start;padding-top:24px}
-.wait{position:relative;overflow:hidden;overflow:clip;margin:calc(var(--pad)*-1);padding:var(--pad);grid-template-rows:auto 1fr;min-height:min(680px,100vh - 90px)}
-.wait .rise{width:min(130vw,110vh,900px);left:50%;top:44%;transform:translateX(-50%)}
+.wait{position:relative;overflow:hidden;overflow:clip;margin:calc(var(--pad)*-1);padding:var(--pad);grid-template-rows:auto 1fr;min-height:min(680px,var(--sv) - 90px)}
+.wait .rise{width:min(130vw,calc(var(--sv)*1.1),900px);left:50%;top:44%;transform:translateX(-50%)}
 .wait .txtb{position:relative;z-index:1;display:grid;gap:16px;align-content:start;justify-items:start;max-width:440px}
 .wait .txtb .teams{width:100%}
 
-@media(max-width:860px){
+@media(max-width:860px),(max-height:500px) and (min-aspect-ratio:4/3) and (pointer:coarse){
   main{grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr;min-height:0}
   #side:not(:empty)::before{left:var(--pad);right:var(--pad);top:0;bottom:auto;border-left:0;border-top:1px solid var(--rule)}
   .duo,.split{grid-template-columns:minmax(0,1fr);gap:24px}
   .duo>.rec>.ctl,.now-p{padding-right:0}
   .duo>.rec.both .disc{display:none}
-  .duo .disc,.duo .buzz{width:min(100%,100vh - 330px);margin:0 auto}
+  .duo .disc,.duo .buzz{width:min(100%,var(--sv) - 330px);margin:0 auto}
   .crop{min-height:0;height:200px;margin:0 calc(var(--pad)*-1)}.crop .disc{width:112%;left:39%}
   .split.keep{gap:24px}
   .say>*{max-width:none}
   .go{width:100%}
   .land{grid-template-columns:minmax(0,1fr);grid-template-rows:none;gap:0;padding-top:4px}
-  .pick{width:100%;display:grid;grid-template-columns:minmax(0,1fr) min(65vw,(100vh - 76px)/3);grid-template-columns:minmax(0,1fr) min(65vw,(100svh - 76px)/3);gap:0;align-items:center;min-height:0}
+  .pick{width:100%;display:grid;grid-template-columns:minmax(0,1fr) min(65vw,(var(--sv) - 76px)/3);grid-template-columns:minmax(0,1fr) min(65vw,(100svh - 76px)/3);gap:0;align-items:center;min-height:0}
   .pick .disc{grid-column:2;grid-row:1}.pick .l{grid-column:1;grid-row:1;padding-right:10px;flex-direction:column;align-items:flex-start;gap:8px;font-size:13px}
   .steps{grid-template-columns:minmax(0,1fr)}.steps>*{padding:14px 0;border-bottom:1px solid var(--rule)}.steps>:last-child{border:0}
-  .join{min-height:calc(100vh - var(--head));min-height:calc(100svh - var(--head));display:flex}
+  .join{min-height:calc(var(--sv) - var(--head));min-height:calc(100svh - var(--head));display:flex}
   .join form{display:flex;flex-direction:column;width:100%}.join form>*:not(.rise){position:relative;z-index:1}
   .join .rise{position:relative;width:100vw;left:auto;top:auto;flex:none;margin:auto calc(var(--pad)*-1) calc(-56vw - var(--pad));align-self:auto;align-items:start}
   .join .rise>span:last-child{margin:17vw 0 0}.join form>div:nth-last-of-type(1){margin-bottom:28px}
@@ -264,12 +268,121 @@ body[data-tone=grey] .crop{--field:var(--off)}
 .buzz{--face:var(--light)}.buzz:disabled,.buzz:active,.buzz.down{--face:var(--dark)}.lbz button{--face:var(--disc)}.lbz button:hover,.lbz button:active,.lbz button:disabled{--face:var(--paper)}
 .mk.inv .bg{fill:currentColor}.mk.inv line{stroke:var(--face)}.mk.inv .hole{fill:var(--face)}
 .phone .crop.sm{height:132px}
-.tlp{--d:min(46%,max(200px,100vh - 436px));column-gap:clamp(24px,4vw,56px)}@media(max-width:860px){.tlp{grid-template-columns:minmax(0,1fr)}}
+.tlp{--d:min(46%,max(200px,var(--sv) - 436px));column-gap:clamp(24px,4vw,56px)}@media(max-width:860px),(max-height:500px) and (min-aspect-ratio:4/3) and (pointer:coarse){.tlp{grid-template-columns:minmax(0,1fr)}}
 body[data-tone=neg] .say>h2{font-size:clamp(26px,2.5vw,32px)}body[data-tone=neg] .song .t{font-size:20px}
-@media(max-width:860px){.join .teams{display:grid;grid-template-columns:5fr 6fr;column-gap:24px}.join .teams .li{gap:8px;min-height:48px;font-size:15px}.join .teams .arr{display:none}.join .fld+.fld{margin-top:20px}.join h3{margin-top:24px}.join .top{margin-bottom:8px}
+@media(max-width:860px),(max-height:500px) and (min-aspect-ratio:4/3) and (pointer:coarse){.join .teams{display:grid;grid-template-columns:5fr 6fr;column-gap:24px}.join .teams .li{gap:8px;min-height:48px;font-size:15px}.join .teams .arr{display:none}.join .fld+.fld{margin-top:20px}.join h3{margin-top:24px}.join .top{margin-bottom:8px}
   .rec.both .row{width:100%}}
 .ctl .acts+.mute{margin:4px 0 10px}
 .wait.tms .rise{top:62%}
+
+/* ---------- phones: iPhone 16 and newer first, older ones follow ---------- */
+.disc{contain:paint}
+body{padding:env(safe-area-inset-top,0px) var(--sr) 0 var(--sl)}
+#side{padding-bottom:calc(var(--pad) + var(--sb))}
+.full{padding:18px calc(var(--pad) + var(--sr)) calc(18px + var(--sb)) calc(var(--pad) + var(--sl))}
+@media(pointer:coarse){.kb{display:none}}
+.ctl>.go+.row{margin-top:12px}
+@media(max-width:500px){
+  section{padding-top:16px}.wait{padding-top:16px;margin-top:-16px}
+  .stage{gap:16px}
+  .wait{min-height:calc(var(--sv) - var(--head) - 60px)}.wait.tms .rise{top:70%}
+  main:has(>#side:empty){grid-template-rows:1fr}main:has(>#side:empty) .wait{min-height:calc(var(--sv) - var(--head))}
+  /* record picture gives way so the main button stays on the screen */
+  .phone .crop,.split .crop{height:clamp(72px,var(--sv) - 560px,240px)}
+  .split.keep .crop{height:clamp(0px,var(--sv) - 638px,200px)}
+  body[data-tone=neg] .split .crop{height:clamp(56px,var(--sv) - 640px,200px)}
+  .phone .crop.sm{height:clamp(64px,var(--sv) - 610px,132px)}
+  .split,.duo{gap:16px}.say{gap:20px}.phone .say{padding-top:4px}
+  .song{padding-bottom:16px}
+  /* answering: both fields and the button stay above the keyboard */
+  .split.keep:has(#hform) .crop{display:none}
+  .stage:has(#aform) .meta .far{display:none}
+  .stage:has(#aform) .mid,.split.keep:has(#hform) .say{gap:14px}
+  #aform .fld+.fld,#hform .fld+.fld{margin-top:14px}
+  #aform .go,#hform .go{margin:16px 0 12px!important}
+  /* host playing along: controls on one line, whole buzzer in view */
+  .duo .rec{gap:12px}.duo .ctl{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;column-gap:12px}
+  .duo .ctl .row{width:auto}.duo .ctl .row button{min-width:0;padding:12px}.duo .ctl .txt{font-size:14px;gap:6px}
+  .duo .ctl>.typed,.duo .ctl>.go,.duo .ctl>p{width:100%}.duo .ctl>.typed{margin-top:12px}
+  .duo:not(.tlp) .buzz,.duo:not(.tlp) .disc{width:min(100%,max(190px,var(--sv) - 420px))}
+  .phone .mid .buzz{width:min(100%,max(190px,var(--sv) - 350px))}.phone .mid:has(.now-p) .buzz{width:min(100%,max(190px,var(--sv) - 440px))}
+  .duo>div{gap:12px}
+  .foot{position:absolute;top:0;right:var(--pad);border:0;padding:0;z-index:2}.foot .txt{font-size:14px}
+  main>section{position:relative}.stage:has(>.foot) .meta{padding-right:104px}
+  #side{padding:0 var(--pad) var(--sb)}#side:not(:empty)::before{top:0}
+  #side .li{min-height:40px;padding-top:6px;padding-bottom:6px}#side .li:last-child{border:0}
+  .land .pick{grid-template-columns:minmax(0,1fr) min(65vw,(var(--sv) - 124px)/3)}
+  .land{padding-bottom:0}.land .fold{border-top:1px solid var(--rule);margin-top:4px}.land .steps{margin:0;border:0}
+  .duo:has(.buzz:not(:disabled)) .side2>.mute:first-child{display:none}
+  /* host answer: peek and player controls share a line */
+  .split.keep .say{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;column-gap:12px}.split.keep .say>*{width:100%}
+  .split.keep .say>.ctl{width:auto}.split.keep .say>div:has(>[data-act=peek]:only-child){width:auto;order:1}.split.keep .say>.ctl{order:2}
+  .split.keep .ctl .row{width:auto}.split.keep .ctl .row button{min-width:0;padding:12px}.split.keep .say .txt{font-size:14px;gap:6px}
+  .split.keep .say>div:has(>.txt) .arr{display:none}
+  .split.keep,.stage:has(.tlp){gap:10px}.tlp{gap:8px}
+  /* timeline: the cards get the room */
+  .mid:has(.slot)>.crop,.tlp .say2>.mute,.stage:has(.slot) .meta .far{display:none}
+  .mid:has(.slot)>.end{position:absolute;top:0;right:var(--pad)}.mid:has(.slot)>.end .txt{font-size:14px}.stage:has(.mid .slot) .meta{padding-right:104px}
+  .mid:has(.slot){gap:8px}.mid:has(.slot)>h2,.tlp h2{font-size:20px}.tl .slot{min-height:40px;padding-top:4px;padding-bottom:4px}
+  .duo:has(.typed) .buzz{width:200px!important}
+  .tl .li:not(.slot){min-height:30px;padding-top:3px;padding-bottom:3px}
+  /* host timeline: small record beside the clock, slots right below */
+  .tlp .rec{grid-template-columns:88px minmax(0,1fr);column-gap:16px;align-items:center}
+  .tlp .rec .disc{width:88px}.tlp .rec .ctl{grid-column:1/-1}
+  /* start button always within reach */
+  .last{position:sticky;bottom:0;z-index:3;flex-wrap:nowrap;background:var(--paper);border-top:1px solid var(--rule);margin:0 calc(var(--pad)*-1) calc(var(--pad)*-1);padding:12px var(--pad) calc(12px + var(--sb))}
+  .last .go{flex:1;width:auto}
+}
+
+.fold>summary{display:flex;align-items:center;gap:14px;min-height:48px;cursor:pointer;list-style:none;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.fold>summary::-webkit-details-marker{display:none}
+.fold .sum{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:14px;color:var(--soft);text-align:right}
+.fold>summary .l{flex:none}
+.fold>summary i{width:9px;height:9px;flex:none;border:solid var(--ink);border-width:0 1.3px 1.3px 0;transform:translateY(-2px) rotate(45deg)}.fold[open]>summary i{transform:translateY(2px) rotate(225deg)}
+.fold[open]>summary{border-bottom:1px solid var(--rule)}
+#side .fold .mute{padding:8px 0 0}#side .fold>div{padding-bottom:12px}
+.mini .fold{border-bottom:1px solid var(--rule)}.mini .fold>div{padding:16px 0 20px}
+.set{display:grid;grid-template-columns:92px minmax(0,1fr);align-items:center;margin-bottom:8px}
+.set .cells{flex-wrap:nowrap}.set .cells button{flex:1;min-width:0;min-height:44px;padding:8px 4px;font-size:14px;text-align:center}
+.mini .set:has(+.fold){margin-bottom:4px}
+.mini .invite{display:grid;grid-template-columns:1fr auto;align-items:end;min-height:0;padding:14px 16px 16px;margin:0 0 12px;gap:10px}
+.mini .invite .code{font-size:44px;margin-top:4px}.mini .invite>.go,.mini .invite>p{grid-column:1/-1;width:100%}.mini .invite .disc{width:150px;right:-44px;top:-30px}
+.mini .last{gap:20px}.mini .fold .cells{flex-wrap:nowrap}.mini .fold .cells button{flex:1;min-width:0;padding:8px 2px;font-size:14px}.txt{white-space:nowrap}
+/* phone on its side: the circle left, words and buttons right */
+@media (max-height:500px) and (min-aspect-ratio:4/3) and (pointer:coarse){
+  :root{--head:52px;--fit:calc(var(--sv) - var(--head))}
+  .logo{width:84px}section{padding-top:12px;padding-bottom:12px}.stage{gap:10px}
+  .land{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 24px;padding-top:12px}
+  .pick{display:flex;gap:10px;align-items:center;min-width:0}.pick .disc{width:min(100%,var(--fit) - 104px)}
+  .pick .l{flex-direction:row;align-items:center;padding:0;gap:12px}.pick .l br{display:none}
+  .land .fold{grid-column:1/-1;border-top:1px solid var(--rule)}.phone .mid .end{display:grid;justify-items:start}
+  .steps{grid-template-columns:repeat(3,minmax(0,1fr));column-gap:24px}.steps>*{border:0}
+  .join{min-height:var(--fit)}.join form{display:grid;grid-template-columns:minmax(0,1fr);width:52%}
+  .join form>div:nth-last-of-type(1){margin-bottom:12px}.join .fld+.fld{margin-top:12px}.join h3{margin-top:14px}.join .top{margin-bottom:0}
+  #jcode{font-size:34px;min-height:48px}
+  .join .rise{position:absolute;width:min(46vw,var(--fit)*1.35);left:57%;top:12%;margin:0;align-items:center}.join .rise>span:last-child{margin:0}
+  .wait{padding-top:12px;margin:-12px calc(var(--pad)*-1);min-height:calc(var(--fit) - 40px)}
+  .wait .rise,.wait.tms .rise{width:min(46vw,var(--fit)*1.35);left:57%;top:12%;transform:none}
+  .wait .txtb{max-width:52%;gap:10px}.wait .txtb .teams{display:grid;grid-template-columns:1fr 1fr;column-gap:24px}.wait .teams .arr{display:none}
+  .phone .mid:has(.buzz){grid-template-columns:auto minmax(0,1fr);column-gap:32px;row-gap:10px;align-content:center;grid-auto-flow:row}
+  .phone .mid:has(.buzz)>*{grid-column:2}
+  .phone .mid>.buzz{grid-column:1;grid-row:1/span 6;width:calc(var(--fit) - 68px);margin:0}
+  .duo:not(.tlp){grid-template-columns:auto minmax(0,1fr);gap:8px 32px}
+  .duo:not(.tlp)>div:last-child{display:contents}
+  .duo:not(.tlp)>.rec{grid-column:2;grid-row:1;gap:10px}
+  .duo:not(.tlp)>.rec:not(.both){display:contents}.duo:not(.tlp)>.rec:not(.both)>*{grid-column:2}
+  .duo:not(.tlp) .buzz,.duo:not(.tlp)>.rec:not(.both)>.disc{grid-column:1;grid-row:1/span 6;width:calc(var(--fit) - 68px);margin:0}
+  .duo:not(.tlp) .side2{grid-column:2;padding:0}
+  .duo .ctl{display:flex;flex-wrap:wrap;align-items:center;column-gap:20px}.duo .ctl .row,.rec.both .row{width:auto}.duo .ctl>.typed,.duo .ctl>.go{width:100%}
+  .split,.phone .split{grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:28px}
+  .split .crop,.phone .split .crop{height:auto;min-height:calc(var(--fit) - 58px);max-height:var(--fit);margin:0 0 0 calc(var(--pad)*-1)}
+  .split .crop .disc{width:auto;height:112%;left:18%}
+  .say{gap:14px;padding:0!important}
+  .phone .mid>.crop,.phone .crop.sm{height:72px}
+  .tlp{grid-template-columns:minmax(0,2fr) minmax(0,3fr)}.tlp .disc{width:min(100%,var(--fit) - 190px)}
+  #aform,#hform{display:grid;grid-template-columns:1fr 1fr;gap:0 24px}#aform .fld,#hform .fld{margin:0}#aform>.go,#hform>.go,#aform>p{grid-column:1/-1}#aform .go,#hform .go{margin:14px 0 8px!important}
+  .last{position:sticky;bottom:0;z-index:3;flex-wrap:nowrap;background:var(--paper);padding:8px 0 calc(8px + var(--sb))}.last .go{flex:1;width:auto}
+}
 </style>
 </head>
 <body>
@@ -7379,7 +7492,7 @@ const NEON=(()=>{
   const word='M98.3 79.8Q96.8 78.4 96.5 76Q96.5 75.9 96.5 75.7Q96.3 75.9 96.1 76Q93.5 78.9 90.6 80.8Q87.7 82.7 84.6 83.1Q81.3 83.5 79.2 82Q77.1 80.6 76.7 77Q76.4 74.5 77 71.9Q77.6 69.3 78.5 67Q79.3 64.7 79.8 63Q79.9 62.4 80.3 61.3Q80.6 60.1 81.1 58.9L82.1 55.9Q82.7 54.6 83.5 54Q84.3 53.4 85.3 53.3Q86.8 53.1 88.1 54Q89.3 54.9 89.5 56.4Q89.5 56.8 89.5 57.2Q89.5 57.5 89.3 57.9Q88.6 59.7 88.1 61.2Q87.7 62.6 87.1 64.2Q86.7 65.4 86.1 67.2Q85.4 69 85 70.9Q84.5 72.7 84.7 74Q84.8 75.1 85.4 75.4Q86 75.7 87.1 75.6Q88.7 75.4 90.5 74.1Q92.4 72.8 94 71.1Q95.7 69.4 97.1 67.6Q97.8 66.7 98.3 66L101.3 57.2L99.6 57.4Q97.3 57.7 96.3 57.1Q95.4 56.4 95.3 55.5Q95.2 54.6 96.1 53.2Q97 51.9 98.8 51.7L103.2 51.1L109.7 33Q110.4 31.3 111.5 30.5Q112.6 29.7 113.9 29.5Q115.1 29.4 116.2 29.9Q117.3 30.4 117.5 31.9Q117.6 32.7 117.4 33.6Q117.1 34.4 116.7 35.5Q116.2 36.8 115.3 39Q114.5 41.2 113.2 44.3L110.9 50.2L124.8 48.5L131.3 30.3Q131.9 28.7 133 27.9Q134.1 27 135.4 26.9Q136.7 26.7 137.8 27.3Q138.9 27.8 139 29.3Q139.1 30.1 138.9 30.9Q138.6 31.8 138.2 32.9Q137.7 34.2 136.9 36.4Q136 38.6 134.7 41.7L132.5 47.5L145.8 45.9Q147.7 45.7 149 46Q149.1 46 149.2 46.1Q152.5 43.6 157.1 43.1Q158.8 42.8 160.2 43.1Q161.6 43.4 162.7 43.8Q163.2 44.1 163.7 44.4Q164.2 44.7 164.7 45L166 44.2Q166.6 43.8 167.3 43.5Q167.9 43.2 168.4 43.1Q170 42.9 171 43.7Q172.1 44.4 172.2 45.4Q172.3 45.8 172.3 45.9Q172.1 47.1 171.6 49.1Q171.1 51.2 170.5 53.8Q170 56.3 169.7 58.5Q169.3 60.8 169.5 62.2Q169.7 63.5 170.2 64.2Q170.7 65 171.6 64.8Q172.8 64.7 174.7 63.1Q176.5 61.5 178.4 59.3Q179.4 58.2 180.5 56.9Q181.6 55.5 182.7 54.1Q183.3 53.5 183.9 53.4Q184.7 53.3 185.3 54Q186 54.8 186.1 55.7Q186.2 56.9 185.6 57.7Q184.1 59.5 182.6 61.4Q181.1 63.3 178.4 66.2Q176 68.7 173.3 70.6Q170.6 72.5 168.4 72.8Q165.5 73.2 163.9 71.1Q162.4 69 162 66.5Q161.8 64.7 162.2 63.2Q160.8 65.6 158.8 68.3Q156.8 71 154.3 72.9Q151.9 74.8 149.1 75.2Q147.7 75.3 145.7 74.8Q143.7 74.3 142 72.7Q140.4 71.1 140 68.1Q139.6 68.5 139.3 68.8Q136.8 71.3 134.4 73.3Q131.9 75.3 129.4 76.6Q126.9 77.9 124.5 78.2Q121.3 78.6 119.8 77.2Q118.3 75.7 118 73.4Q117.9 72.4 118 71.3Q117.9 71.4 117.8 71.5Q115.3 73.9 112.9 75.9Q110.4 77.9 107.9 79.2Q105.4 80.5 102.9 80.8Q99.7 81.2 98.3 79.8ZM23.1 91.8Q21.9 91.5 20.3 89.6Q18.8 87.7 18.5 85.5Q18.3 84 19.2 82.4Q19.6 81.8 20.3 80.6Q21 79.5 22.3 79.3Q22.8 79.3 23.3 79.5Q23.9 79.8 24.5 81Q25.2 82.2 26.1 83.3Q26.9 84.4 28 84.3Q29.1 84.1 30.1 83.1Q31.1 82.2 32.1 80.5Q33.1 78.9 34 76.7Q34.9 74.5 35.8 71.9Q34.4 71.6 33.8 70.9Q33.2 70.2 33.1 69.4Q33 68.4 34.3 67.3Q35.7 66.3 37.6 66Q38.6 62.4 39.5 58.2Q40.4 54 41.2 50Q42 45.9 42.5 42.9Q43.4 37.4 44 34Q44.5 30.5 44.6 29.7Q44.8 28.4 45.6 27.7Q46.5 27 47.5 26.9Q49.1 26.7 50.1 27.6Q51.1 28.6 51.4 31.3L51.5 31.9L51.5 32.7Q51.6 34.3 51.3 37.7Q51.1 41.1 50.5 45.3Q49.8 49.6 48.9 54.6Q47.9 59.6 46.4 64.8Q48.7 64.5 50.9 64.3Q53.1 64 55.8 63.7Q58.5 63.4 62.4 63.1L62.5 63.1Q62.6 63.1 62.6 63.1Q65.3 55.1 67.7 48.1Q70.1 41 72.1 35.7Q73.9 31 75.7 27.6Q77.5 24.1 79 23.9Q81.9 23.5 82.2 26Q82.2 26.6 82.2 27.1Q82.1 27.6 81.9 28.2Q81.2 30.9 80 34.8Q78.9 38.8 77.4 43.4Q76 48.1 74.5 53Q73 57.9 71.7 62.4Q73 62.5 73.8 62.8Q74.6 63.2 74.7 63.9Q74.8 64.8 74 65.7Q73.2 66.6 71 67L70.6 67L70.3 67.1Q68.9 71.8 67.8 75.4Q66.7 79 66 80.6Q65 83.2 63.1 84.7Q61.3 86.3 59.4 86.5Q58.1 86.6 57.2 86.1Q56.2 85.6 56.1 84.4Q56 83.3 56.4 81.8L60.8 68.7L44.4 71.2Q43 75.3 41.2 79.1Q39.4 82.8 37.3 85.6Q35.2 88.5 32.7 90.3Q30.2 92.1 27.4 92.5Q25.2 92.8 23.1 91.8ZM119.1 54.8 108.9 56.1 106.8 62.1 104.9 67.6Q104.5 68.6 104.2 70Q103.9 71.3 104 72.3Q104.2 73.5 105.3 73.4Q106.6 73.2 108.7 71.9Q110.7 70.5 113 68.6Q115.3 66.7 117.4 64.7Q119 63.1 120.4 61.6L122.9 54.6L121.1 54.8Q119.9 54.9 119.1 54.8ZM144.1 51.7 130.5 53.4 128.3 59.5 126.4 65Q126 66 125.7 67.3Q125.4 68.7 125.5 69.7Q125.7 70.9 126.8 70.8Q128.1 70.6 130.2 69.2Q132.3 67.8 134.5 66Q136.8 64.1 138.9 62Q139.8 61.2 140.6 60.3Q141.3 57 143 53.7Q143.5 52.7 144.1 51.7ZM154.6 65.5Q156.3 63.6 157.9 61.1Q159.6 58.4 160.6 56.3Q161.5 54.2 161.4 53.5Q161.2 51.9 159.3 51.2Q157.4 50.5 156 50.7Q153.5 51 151.4 52.9Q149.3 54.8 148.2 57.5Q147.1 60.3 147.5 63Q147.6 64.6 148.4 66.2Q149.3 67.9 151.5 67.6Q152.8 67.4 154.6 65.5ZM86.9 48.1Q85.8 47.4 85.5 46.1Q85.2 44.2 86.4 42.2Q87.6 40.2 90.4 39.8Q92.7 39.5 93.8 40.3Q94.8 41.1 95 42.5Q95.2 44.1 94.2 46.1Q93.3 48.1 90.5 48.5Q88 48.8 86.9 48.1Z',
     swoosh='M20 108C62 93 124 85 186 83C164 89 140 95 118 103',
     star='M181.5 21.0L191.0 21.0M180.5 23.5L183.5 26.5M178.0 24.5L178.0 34.0M175.5 23.5L172.5 26.5M174.5 21.0L165.0 21.0M175.5 18.5L172.5 15.5M178.0 17.5L178.0 8.0M180.5 18.5L183.5 15.5';
-  const halo=(d,c,k)=>`<g fill="none" stroke="${c}">${[[28,.022],[24,.026],[20,.03],[17,.036],[14,.044],[11,.054],[8.5,.07],[6,.1]].map(([w,o])=>`<path d="${d}" stroke-width="${w*k}" opacity="${o}"/>`).join('')}</g>`;
+  const halo=(d,c,k)=>`<g class="halo" fill="none" stroke="${c}">${[[28,.022],[24,.026],[20,.03],[17,.036],[14,.044],[11,.054],[8.5,.07],[6,.1]].map(([w,o])=>`<path d="${d}" stroke-width="${w*k}" opacity="${o}"/>`).join('')}</g>`;
   const thin=(d,c,core,w)=>`${halo(d,c,.7)}<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}"/><path d="${d}" fill="none" stroke="${core}" stroke-width="${w*.4}"/>`;
   return `<svg class="neon" viewBox="0 0 200 120" aria-hidden="true" stroke-linecap="round" stroke-linejoin="round">${thin(swoosh,'#19d3e6','#e2fdff',3.4)}${halo(word,'#ff2d6f',1)}<path d="${word}" fill="#fff0f3" stroke="#ff2d6f" stroke-width="3.4"/><g class="star">${thin(star,'#ffc53d','#fff7dc',2.2)}</g></svg><span class="vh">HITTA</span>`;
 })();
@@ -7443,17 +7556,18 @@ function render(){
 }
 function landing(){
   return `<div class="land"><h1 class="vh">HITTA</h1>
-    <div class="pick">${disc('none',{sign:VINYL+NEON})}<span class="l">Hear it,<br>buzz it,<br>name it.</span></div>
+    <div class="pick">${disc('none',{sign:VINYL+NEON})}<span class="l">Hear it, <br>buzz it, <br>name it.</span></div>
     <button class="pick" data-act="host">${disc('up')}<span class="l">Host a game ${arr()}</span></button>
     <button class="pick" data-act="join">${disc('side')}<span class="l">Join a game ${arr()}</span></button>
-    <div class="steps"><p class="lead">One screen plays the music, everyone buzzes on their own phone. Fastest right answer with title and artist takes the point.</p>
-    <div><b>Buzzer race</b>First to buzz and name title and artist scores.</div><div><b>Teams</b>Split into up to 4 teams across devices.</div><div><b>Timeline</b>Place each song in the right year. First to fill the line wins.</div></div></div>`;
+    ${PHONE.matches?fold('how','How it works','',`<div class="steps"><p class="lead">One screen plays the music, everyone buzzes on their own phone. Fastest right answer with title and artist takes the point.</p>
+    <div><b>Buzzer race</b>First to buzz and name title and artist scores.</div><div><b>Teams</b>Split into up to 4 teams across devices.</div><div><b>Timeline</b>Place each song in the right year. First to fill the line wins.</div></div>`):`<div class="steps"><p class="lead">One screen plays the music, everyone buzzes on their own phone. Fastest right answer with title and artist takes the point.</p>
+    <div><b>Buzzer race</b>First to buzz and name title and artist scores.</div><div><b>Teams</b>Split into up to 4 teams across devices.</div><div><b>Timeline</b>Place each song in the right year. First to fill the line wins.</div></div>`}</div>`;
 }
 const teamPick=()=>`<div class="teams">${TEAMS.map((t,i)=>`<button type="button" class="li ${sel((P.team||HG?.players?.[pid]?.tm)===t.id)}" data-act="pteam" data-v="${t.id}">${mk(t.id)}<span class="n">${esc(t.n)}</span>${arr()}</button>`).join('')}</div>`;
 function joinForm(){
   return `<form id="jform"><div class="top"><h2 class="l">${INV?`Join game ${esc(INV)}`:'Join a game'}</h2>${quiet('home','Back','l')}</div>
   ${INV?'':`<div class="fld"><label for="jcode">Game code from the host screen</label><input id="jcode" maxlength="6" autocapitalize="characters" autocomplete="off" spellcheck="false" value="${esc(P.code)}"></div>`}
-  <div class="fld"><label for="jname">Your name</label><input id="jname" maxlength="20" autocomplete="nickname" value="${esc(P.name)}"></div>
+  <div class="fld"><label for="jname">Your name</label><input id="jname" autocorrect="off" enterkeyhint="go" maxlength="20" autocomplete="nickname" value="${esc(P.name)}"></div>
   <div>${INV?'':`<h3>Your team (for team games)</h3>${teamPick()}`}
   ${joinErr?`<div class="warn" role="alert">${esc(joinErr)}</div>`:''}</div>
   <button class="rise" type="submit">${disc('none')}<span>Let's go ${arr()}</span></button></form>`;
@@ -7482,14 +7596,14 @@ function hostMain(){
     const loc=Object.entries(G.players).filter(([id,p])=>p.local&&id!=='H'),me=G.players.H,ml=G.locked.includes('H');
     h+=`<div class="duo"><div class="rec ${me?'both':''}">${disc('play',{id:'hand',cls:me?'lo':''})}${nowPlaying()}<div class="ctl">${hostControls(s)}${peekBox(s)}</div></div><div>`;
     if(me)h+=`<button class="buzz" data-act="lbuzz" data-v="H" ${ml?'disabled':''}>${disc('buzz',{id:'hand2',sign:VINYL})}<span>${ml?'Locked':NEON}${G.teams?mkOn(me.tm):''}</span></button>`;
-    h+=`<div class="side2">${me?`<p class="mute">${ml?'Wrong answer. Wait for the next song.':'Tap or press the space bar to buzz'}</p>`:''}<h2>Waiting for a buzz…</h2>${G.locked.length?`<p class="mute">Locked out: ${G.locked.map(i=>esc(G.players[i]?.n)).join(', ')}</p>`:''}`;
+    h+=`<div class="side2">${me?`<p class="mute">${ml?'Wrong answer. Wait for the next song.':'Tap<span class="kb"> or press the space bar</span> to buzz'}</p>`:''}<h2>Waiting for a buzz…</h2>${G.locked.length?`<p class="mute">Locked out: ${G.locked.map(i=>esc(G.players[i]?.n)).join(', ')}</p>`:''}`;
     if(loc.length)h+=`<div class="lbz">${loc.map(([id,p],i)=>`<button data-act="lbuzz" data-v="${id}" ${G.locked.includes(id)?'disabled':''}>${G.teams?mkOn(p.tm):''}${esc(p.n)}${i<9?`<small>${i+1}</small>`:''}</button>`).join('')}</div>`;
     h+=quiet('reveal','Nobody knows it, reveal')+'</div></div></div>';
   } else if(ph==='answer'){
     const p=G.players[G.buzz]||{};
     h+=`<div class="split keep"><div class="crop">${disc('rim',{id:'hand'})}</div><div class="say"><div>${G.teams?`<p class="l row" style="margin-bottom:12px">${mk(p.tm)} ${esc(TM[p.tm]?.n)}</p>`:''}<h2>${esc(p.n)} buzzed first!</h2></div>
       ${G.ans?`<div class="typed"><div><span class="l">Title</span><span>${esc(G.ans.t||'–')}</span></div><div><span class="l">Artist</span><span>${esc(G.ans.a||'–')}</span></div></div>`
-        :(p.local?`<form id="hform"><div class="fld"><label for="ht">Song title</label><input id="ht" autocomplete="off" maxlength="60"></div><div class="fld"><label for="ha">Artist</label><input id="ha" autocomplete="off" maxlength="60"></div><button class="go" style="margin-top:24px;width:100%" type="submit">Check answer ${arr()}</button></form>`
+        :(p.local?`<form id="hform"><div class="fld"><label for="ht">Song title</label><input id="ht" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="next" maxlength="60"></div><div class="fld"><label for="ha">Artist</label><input id="ha" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="send" maxlength="60"></div><button class="go" style="margin-top:24px;width:100%" type="submit">Check answer ${arr()}</button></form>`
         :`<p class="mute">Typing on their phone, or saying it out loud…</p>`)}
       ${peek?`<div>${`<p class="mute" style="margin-bottom:8px">Correct answer</p>`}${peekBox(s,'x')}</div>`:`<div>${peekBox(s,'Show the correct answer')}</div>`}
       <div class="mark"><button class="${G.marks.t?'on':''}" aria-pressed="${!!G.marks.t}" data-act="mk" data-v="t"><i class="rad"></i>Title</button><button class="${G.marks.a?'on':''}" aria-pressed="${!!G.marks.a}" data-act="mk" data-v="a"><i class="rad"></i>Artist</button></div>
@@ -7518,11 +7632,40 @@ function line(cards,click){
   cards.forEach((c,i)=>{h+=slot(i)+`<div class="li ${c.nw?'now':''}"><span class="y">${c.y}</span><small>${esc(c.t)} · ${esc(c.a)}</small></div>`});
   return h+slot(cards.length)+'</div>';
 }
+// phones get everything on one screen: long lists fold away behind one line that sums them up
+const PHONE=matchMedia('(max-width:500px),(max-height:500px) and (min-aspect-ratio:4/3) and (pointer:coarse)');
+PHONE.addEventListener?.('change',()=>render());
+const folds={};
+const fold=(id,t,sum,body,open)=>`<details class="fold" data-fold="${id}" ${folds[id]??open?'open':''}><summary><span class="l">${t}</span><span class="sum">${esc(sum)}</span><i></i></summary><div>${body}</div></details>`;
+document.addEventListener('click',e=>{const m=e.target.closest('.fold>summary');if(!m)return;const id=m.parentNode.dataset.fold,op=folds[id]=!m.parentNode.open;if(op)setTimeout(()=>document.querySelector(`[data-fold=${id}]`)?.scrollIntoView({behavior:'smooth',block:'start'}),30)});
 function setup(){
   const pl=Object.entries(G.players);
   const live=roomState==='ok';
   const opt=(act,v,on,t,d)=>`<button class="li opt ${sel(on)}" data-act="${act}" data-v="${v}"><i class="rad"></i><span><b>${t}</b>${d}</span>${arr()}</button>`;
   const sec=(t,b)=>`<div class="sec"><h3>${t}</h3><div>${b}</div></div>`;
+  const music=opt('src','deck',G.src==='deck',`Song list (${DECK.length.toLocaleString('en-US')} songs)`,'From the 60s to today. A 30-second clip plays automatically, title hidden.')+opt('src','files',G.src==='files','My music files','Pick MP3s from this device for tonight only.')+(DB?opt('src','lib',G.src==='lib',`Song library (${LIB.length} songs)`,'Upload songs once. They start automatically on every song, title hidden.'):'')
+   +`<div style="margin-top:20px">${G.src==='lib'?libPanel():G.src==='deck'?`<div class="cells">${LEVELS.map(([v,n])=>`<button class="${sel(lvl()===v)}" data-act="lvl" data-v="${v}">${n}</button>`).join('')}</div><p class="mute" style="margin:10px 0 20px">${LEVELTXT[lvl()]} ${pool().length.toLocaleString('en-US')} songs to draw from.</p><div class="cells">${DECADES.map(d=>`<button class="${sel(G.dec.includes(d))}" data-act="dec" data-v="${d}">${String(d).slice(2)}s</button>`).join('')}</div>`
+   :`<div class="row"><button class="go" data-act="pickfiles">${H.files.length?'Pick other files':'Pick music files'} ${arr()}</button><span class="mute">${H.files.length?H.files.length+' songs ready':'Select many at once. Title, artist and year come from the file tags.'}</span></div>`}</div><input type="file" id="files" multiple accept="audio/*,.mp3,.m4a" hidden>`;
+  const players=`${G.players.H?`<div class="fld" style="margin-bottom:20px"><label for="hname">You play too, as</label><input id="hname" maxlength="20" value="${esc(G.players.H.n)}"></div>`:`<p style="margin-bottom:20px"><button data-act="hplay">I want to play too ${arr()}</button></p>`}
+  ${pl.length?pl.map(([id,p])=>`<div class="li ${p.on?'':'off'}">${G.teams?mk(p.tm):''}<span class="n">${esc(p.n)}</span>${p.local?`<span class="tag">this screen</span>`:`${p.on?'':'<span class="tag">away</span>'}<button class="${sel(G.ev||p.rm)}" data-act="rm" data-v="${id}" ${G.ev?'disabled':''}>${G.ev||p.rm?'Remote':'In the room'}</button>`}${p.local&&G.teams?`<button data-act="ltm" data-v="${id}">Switch team</button>`:''}<button class="x" data-act="kick" data-v="${id}" aria-label="Remove ${esc(p.n)}">×</button></div>`).join(''):'<p class="mute">Nobody yet.</p>'}
+  <form id="lform" class="add"><input id="lname" maxlength="20" aria-label="Add a player on this screen" placeholder="Your name, if you play on this screen too"><button type="submit">Add</button></form>
+  <p class="mute">Playing on this screen too? Add your name. You buzz with your name button (or keys 1 to 9) and type your answer here.</p>`;
+  if(PHONE.matches){
+    const pickRow=(t,act,o,on)=>`<div class="set"><h3>${t}</h3><div class="cells">${o.map(([v,n])=>`<button class="${sel(on(v))}" data-act="${act}" data-v="${v}">${n}</button>`).join('')}</div></div>`;
+    const names=pl.map(([,p])=>p.n).join(', '), decs=G.dec.length===DECADES.length?'All years':G.dec.slice().sort().map(d=>String(d).slice(2)+'s').join(' ');
+    return `<div class="sheet mini"><h2 class="vh">Set up the game</h2>
+    <div class="invite">${disc('none',{cls:'lo'})}<div class="l">Game code<div class="code">${esc(G.code)}</div></div>${quiet('newcode','New code')}
+    ${canInvite()?`<button class="go" data-act="invite">${inviteLabel()} ${arr()}</button>`:''}
+    ${live?'':`<p class="mute">${roomState==='wait'?'Connecting to the live room…':'No connection to the game server. You can still play on this device by adding players below.'}</p>`}</div>
+    ${pickRow('Game','mode',[['buzz','Buzzer race'],['timeline','Timeline']],v=>G.mode===v)}
+    ${pickRow('Play','teams',[['0','Solo'],['1','Teams']],v=>G.teams===(v==='1'))}
+    ${pickRow(G.mode==='timeline'?'Cards to win':'Points to win','target',(G.mode==='timeline'?[5,8,10]:[5,10,15,20]).map(n=>[n,n]),v=>G.target===v)}
+    ${pickRow('Where','ev',[['0','Same room'],['1','Different places']],v=>!!G.ev===(v==='1'))}
+    ${G.src==='deck'?pickRow('Songs','lvl',LEVELS,v=>lvl()===v):''}
+    ${fold('music','Music',G.src==='deck'?decs+', '+pool().length.toLocaleString('en-US')+' songs':G.src==='files'?'My music files':'Song library',music)}
+    ${fold('players','Players',names||'Nobody yet',players)}
+    <div class="last"><button class="go" data-act="start">Start the game ${arr()}</button>${quiet('home','Back','l')}</div></div>`;
+  }
   return `<div class="sheet"><h2>Set up the game</h2>
   <div class="invite">${disc('none',{cls:'lo'})}<span class="l">${canInvite()?'Send friends the link. They type their name and they’re in. Or they open this page, tap Join and enter':'Friends open this page on their phone, tap Join and enter'}</span><div class="code">${esc(G.code)}</div>
    ${canInvite()?`<button class="go" data-act="invite">${inviteLabel()} ${arr()}</button>`:''}
@@ -7531,20 +7674,16 @@ function setup(){
   ${sec('Who plays',opt('teams','0',!G.teams,'Everyone for themselves','Each player scores alone.')+opt('teams','1',G.teams,'Teams','Players pick a team when they join.'))}
   ${sec(G.mode==='timeline'?'Cards to win':'Points to win',`<div class="cells">${(G.mode==='timeline'?[5,8,10]:[5,10,15,20]).map(n=>`<button class="${sel(G.target===n)}" data-act="target" data-v="${n}">${n}</button>`).join('')}</div>`)}
   ${sec('Where are you playing?',opt('ev','0',!G.ev,'Same room','The song plays on this screen. Tap a player\'s "In the room" button below to make just them remote.')+opt('ev','1',G.ev,'Different places','The song plays on every phone at the same moment.')+(G.ev&&G.src!=='deck'?'<p class="mute">Playing everywhere works with the song list. Your own files only play on this screen.</p>':''))}
-  ${sec('Music',opt('src','deck',G.src==='deck',`Song list (${DECK.length.toLocaleString('en-US')} songs)`,'From the 60s to today. A 30-second clip plays automatically, title hidden.')+opt('src','files',G.src==='files','My music files','Pick MP3s from this device for tonight only.')+(DB?opt('src','lib',G.src==='lib',`Song library (${LIB.length} songs)`,'Upload songs once. They start automatically on every song, title hidden.'):'')
-   +`<div style="margin-top:20px">${G.src==='lib'?libPanel():G.src==='deck'?`<div class="cells">${LEVELS.map(([v,n])=>`<button class="${sel(lvl()===v)}" data-act="lvl" data-v="${v}">${n}</button>`).join('')}</div><p class="mute" style="margin:10px 0 20px">${LEVELTXT[lvl()]} ${pool().length.toLocaleString('en-US')} songs to draw from.</p><div class="cells">${DECADES.map(d=>`<button class="${sel(G.dec.includes(d))}" data-act="dec" data-v="${d}">${String(d).slice(2)}s</button>`).join('')}</div>`
-   :`<div class="row"><button class="go" data-act="pickfiles">${H.files.length?'Pick other files':'Pick music files'} ${arr()}</button><span class="mute">${H.files.length?H.files.length+' songs ready':'Select many at once. Title, artist and year come from the file tags.'}</span></div>`}</div><input type="file" id="files" multiple accept="audio/*,.mp3,.m4a" hidden>`)}
-  ${sec('Players',`${G.players.H?`<div class="fld" style="margin-bottom:20px"><label for="hname">You play too, as</label><input id="hname" maxlength="20" value="${esc(G.players.H.n)}"></div>`:`<p style="margin-bottom:20px"><button data-act="hplay">I want to play too ${arr()}</button></p>`}
-  ${pl.length?pl.map(([id,p])=>`<div class="li ${p.on?'':'off'}">${G.teams?mk(p.tm):''}<span class="n">${esc(p.n)}</span>${p.local?`<span class="tag">this screen</span>`:`${p.on?'':'<span class="tag">away</span>'}<button class="${sel(G.ev||p.rm)}" data-act="rm" data-v="${id}" ${G.ev?'disabled':''}>${G.ev||p.rm?'Remote':'In the room'}</button>`}${p.local&&G.teams?`<button data-act="ltm" data-v="${id}">Switch team</button>`:''}<button class="x" data-act="kick" data-v="${id}" aria-label="Remove ${esc(p.n)}">×</button></div>`).join(''):'<p class="mute">Nobody yet.</p>'}
-  <form id="lform" class="add"><input id="lname" maxlength="20" aria-label="Add a player on this screen" placeholder="Your name, if you play on this screen too"><button type="submit">Add</button></form>
-  <p class="mute">Playing on this screen too? Add your name. You buzz with your name button (or keys 1 to 9) and type your answer here.</p>`)}
+  ${sec('Music',music)}
+  ${sec('Players',players)}
   <div class="last"><button class="go" data-act="start">Start the game ${arr()}</button>${quiet('home','Back','l')}</div></div>`;
 }
 function board(g){
   if(!g)return '';
   const pl=g.players||{}, tl=g.mode==='timeline';
   const cnt=k=>(g.lines?.[k]||[]).length||g.cnt?.[k]||0;
-  let h=`<div class="sb"><h2><span>${g.phase==='lobby'?'In the room':'Scores'}</span><span>to ${g.target}</span></h2>`;
+  const head=g.phase==='lobby'?'In the room':'Scores';
+  let h=PHONE.matches?'<div class="sb">':`<div class="sb"><h2><span>${head}</span><span>to ${g.target}</span></h2>`;
   if(g.teams){
     const ts=TEAMS.filter(t=>Object.values(pl).some(p=>p.tm===t.id)).map(t=>({t,s:tl?cnt(t.id):(g.ts?.[t.id]||0)})).sort((a,b)=>b.s-a.s);
     h+=ts.map(({t,s})=>`<div class="tm ${g.turn===t.id&&tl&&g.phase!=='lobby'?'now':''}"><div class="h">${mk(t.id)}<span class="n">${esc(t.n)}</span><span class="s">${s}</span></div><div class="m">${Object.entries(pl).filter(([,p])=>p.tm===t.id).map(([id,p])=>`<span class="${p.on?'':'off n'}">${esc(p.n)}${id===pid?' (you)':''}${!tl&&p.s?' · '+p.s:''}</span>`).join(', ')}</div></div>`).join('')||'<p class="mute" style="padding-top:14px">Nobody yet.</p>';
@@ -7554,7 +7693,10 @@ function board(g){
   }
   if(tl&&g.phase!=='lobby'&&role==='host'){h+=`<div class="yrs"><h3>Timelines</h3>`+keys().map(k=>`<p class="mute">${esc(keyName(k))}: ${sorted(k).map(c=>c.y).join(' · ')}</p>`).join('')+'</div>'}
   if(canInvite()&&(role==='player'||g.phase!=='lobby'))h+=`<div style="padding-top:16px">${quiet('invite',inviteLabel())}</div>`;
-  return h+'</div>';
+  h+='</div>'; if(!PHONE.matches)return h;
+  if(g.phase==='lobby'&&role==='host')return '';
+  const top=(g.teams?TEAMS.filter(t=>Object.values(pl).some(p=>p.tm===t.id)).map(t=>[t.n.replace('Team ',''),tl?cnt(t.id):(g.ts?.[t.id]||0)]):Object.entries(pl).map(([id,p])=>[p.n,tl?cnt(id):p.s])).sort((a,b)=>b[1]-a[1]);
+  return fold(g.phase==='over'?'final':'board',head,g.phase==='lobby'?Object.values(pl).map(p=>p.n).join(', '):top.map(x=>x.join(' ')).join(', '),`<p class="mute">First to ${g.target}</p>`+h,g.phase==='over');
 }
 const wait=(d,b)=>`<div class="stage wait ${b.includes('class="teams"')?'tms':''}"><span class="rise">${d}</span><div class="txtb">${b}</div></div>`;
 function playerMain(){
@@ -7562,7 +7704,7 @@ function playerMain(){
   if(roomState==='none')return wait(disc('none'),`<h2>Can't connect</h2><p>${esc(joinErr||'No connection to the game server. Check the internet connection.')}</p>${quiet('home','Back','l')}`);
   if(!HG)return wait(disc('play',{hand:'turn f'}),`<h2>Looking for game ${esc(P.code)}…</h2><p class="mute">Make sure the code matches the host screen.</p>${quiet('home','Change code','l')}`);
   const g=HG, ph=g.phase, myKey=g.teams?(me?.tm||P.team):pid, rem=!!(g.ev||me?.rm);
-  const meta=`<p class="meta"><span>${esc(P.name)}</span>${g.teams?`<span>${esc(TM[myKey]?.n)}</span>`:''}${ph!=='lobby'?`<span>Song ${g.n}</span>`:''}${rem?'':'<span>Music plays on the host screen</span>'}</p>`;
+  const meta=`<p class="meta"><span>${esc(P.name)}</span>${g.teams?`<span>${esc(TM[myKey]?.n)}</span>`:''}${ph!=='lobby'?`<span>Song ${g.n}</span>`:''}${rem?'':'<span class="far">Music plays on the host screen</span>'}</p>`;
   if(ph==='lobby')return wait(disc('play',{hand:'turn'}),`${meta}<h2>You're in! Waiting for the host to start.</h2>${g.teams?`<h3>Pick your team</h3>${teamPick()}`:''}${quiet('leave','Leave','l')}`);
   const hear=rem&&PA.blocked&&/play|reveal/.test(ph)?`<button class="go" data-act="phear">Tap to hear the song ${arr()}</button>`:'';
   let h=`<div class="stage">${meta}`;
@@ -7575,7 +7717,7 @@ function playerMain(){
     if(ph==='answer'){
       if(g.buzz===pid){
         h+=`<h2>You were first!</h2>${g.ans?`<div class="typed"><div><span class="l">Title</span><span>${esc(g.ans.t)}</span></div><div><span class="l">Artist</span><span>${esc(g.ans.a)}</span></div></div><p class="mute">The host is checking…</p>`:
-        `<form id="aform"><div class="fld"><label for="at">Song title</label><input id="at" autocomplete="off" maxlength="60"></div><div class="fld"><label for="aa">Artist</label><input id="aa" autocomplete="off" maxlength="60"></div><button class="go" style="margin:28px 0 14px" type="submit">Send answer ${arr()}</button><p class="mute">Or just say it out loud to the host.</p></form>`}`;
+        `<form id="aform"><div class="fld"><label for="at">Song title</label><input id="at" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="next" maxlength="60"></div><div class="fld"><label for="aa">Artist</label><input id="aa" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="send" maxlength="60"></div><button class="go" style="margin:28px 0 14px" type="submit">Send answer ${arr()}</button><p class="mute">Or just say it out loud to the host.</p></form>`}`;
       } else {const b=g.players?.[g.buzz];h+=`<div class="crop">${disc('rim')}</div><h2>${esc(b?.n||'Someone')} buzzed first!</h2>${g.ans?`<div class="typed"><div><span class="l">Title</span><span>${esc(g.ans.t)}</span></div><div><span class="l">Artist</span><span>${esc(g.ans.a)}</span></div></div>`:'<p>Waiting for the answer…</p>'}`}
     }
   } else if(ph==='play'){
