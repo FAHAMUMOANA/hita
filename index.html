@@ -16,7 +16,7 @@ button,input,select{font:inherit;color:inherit}
 button{cursor:pointer;border:0;border-radius:14px;min-height:44px;padding:10px 18px;font-weight:700;background:var(--card);color:var(--ink)}
 button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
 button:disabled{opacity:.45;cursor:default}
-input,select{font-size:16px;min-height:44px;padding:8px 12px;border-radius:12px;border:2px solid var(--line);background:var(--card);width:100%}
+input,select{color:var(--ink);font-size:16px;min-height:44px;padding:8px 12px;border-radius:12px;border:2px solid var(--line);background:var(--card);width:100%}
 a{color:inherit}
 claude-header{display:flex;align-items:center;gap:12px;padding:10px 16px;color:var(--on);--claude-color:#fff}
 .logo{display:flex;align-items:center;gap:10px;font-weight:900;font-size:22px;letter-spacing:-.5px;margin-right:auto}
@@ -25,7 +25,7 @@ claude-header{display:flex;align-items:center;gap:12px;padding:10px 16px;color:v
 .dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:#aaa;margin-right:6px;vertical-align:1px}.dot.ok{background:#5dff9b}
 main{max-width:1240px;margin:0 auto;padding:8px 16px 40px;display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:20px;align-items:start}
 @media(max-width:860px){main{grid-template-columns:minmax(0,1fr)}}
-.panel{background:var(--card);border-radius:24px;padding:22px;box-shadow:0 10px 0 rgba(0,0,0,.12)}
+.panel{color:var(--ink);background:var(--card);border-radius:24px;padding:22px;box-shadow:0 10px 0 rgba(0,0,0,.12)}
 .stage{color:var(--on);text-align:center;padding:10px 0}
 h1{font-size:clamp(44px,9vw,84px);line-height:1;margin:.1em 0;font-weight:900;letter-spacing:-2px}
 h2{font-size:24px;line-height:1.15;margin:0 0 12px;font-weight:800}
@@ -600,7 +600,7 @@ function hostMain(){
       h+=`<p style="margin-top:14px"><button class="ghost" style="color:#fff" data-act="reveal">Nobody knows it, reveal</button></p>`;}
     if(ph==='answer'){const p=G.players[G.buzz]||{};
       h+=`<h2 class="flash" style="font-size:34px">${esc(p.n)} buzzed first!</h2>${G.teams?`<p>${esc(TM[p.tm]?.n)}</p>`:''}
-      <div class="typed">${G.ans?`<div>Title: <b>${esc(G.ans.t||'–')}</b></div><div>Artist: <b>${esc(G.ans.a||'–')}</b></div>`:`<span class="mute">${p.local?'Say it out loud!':'Typing on their phone, or saying it out loud…'}</span>`}</div>
+      <div class="typed">${G.ans?`<div>Title: <b>${esc(G.ans.t||'–')}</b></div><div>Artist: <b>${esc(G.ans.a||'–')}</b></div>`:(p.local?`<form id="hform"><label for="ht" class="mute" style="color:#fff">Song title</label><input id="ht" autocomplete="off" maxlength="60"><label for="ha" class="mute" style="color:#fff;display:block;margin-top:8px">Artist</label><input id="ha" autocomplete="off" maxlength="60"><div class="row c" style="margin-top:10px"><button class="go2" type="submit">Check answer</button></div></form>`:`<span class="mute">Typing on their phone, or saying it out loud…</span>`)}</div>
       ${peek?`<p>Correct answer: <b>${esc(s.t)}</b> by <b>${esc(s.a)}</b></p>`:`<p><button class="ghost" style="color:#fff" data-act="peek">Show the correct answer</button></p>`}
       <div class="mark"><button class="${G.marks.t?'on':''}" data-act="mk" data-v="t">${G.marks.t?'✓':'✗'} Title</button><button class="${G.marks.a?'on':''}" data-act="mk" data-v="a">${G.marks.a?'✓':'✗'} Artist</button></div>
       <div class="row c"><button class="big go" data-act="award">Give ${(G.marks.t?1:0)+(G.marks.a?1:0)} point${(G.marks.t?1:0)+(G.marks.a?1:0)===1?'':'s'}</button><button class="big" data-act="wrong">Wrong, others can buzz</button></div>`;}
@@ -652,8 +652,8 @@ function setup(){
    ${live?'':`<div class="mute" style="color:#fff">${roomState==='wait'?'Connecting to the live room…':'No connection to the game server. You can still play on this device by adding players below.'}</div>`}
    <button class="ghost" style="color:#fff;min-height:36px;padding:4px 12px;margin-top:6px" data-act="newcode">New code</button></div>
   ${pl.length?pl.map(([id,p])=>`<div class="pl ${p.on?'':'off'}">${G.teams?sw(TM[p.tm].c):''}<span class="n">${esc(p.n)}</span>${p.local?`<span class="tag">this screen</span>`:p.on?'':'<span class="tag">away</span>'}${p.local&&G.teams?`<button class="pill" data-act="ltm" data-v="${id}">Switch team</button>`:''}<button class="pill" data-act="kick" data-v="${id}" aria-label="Remove ${esc(p.n)}">✕</button></div>`).join(''):'<p class="mute">Nobody yet.</p>'}
-  <form id="lform" class="row" style="margin-top:8px"><input id="lname" maxlength="20" placeholder="Add a player on this screen" style="flex:1"><button type="submit">Add</button></form>
-  <p class="mute">Players on this screen buzz with their name button or number keys 1 to 9.</p>
+  <form id="lform" class="row" style="margin-top:8px"><input id="lname" maxlength="20" placeholder="Your name, if you play on this screen too" style="flex:1"><button type="submit">Add</button></form>
+  <p class="mute">Playing on this screen too? Add your name. You buzz with your name button (or keys 1 to 9) and type your answer here.</p>
   <div class="row" style="margin-top:18px"><button class="big go" data-act="start">Start the game</button><button class="ghost" data-act="home">Back</button></div></div>`;
 }
 function board(g){
@@ -705,6 +705,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(
 document.addEventListener('submit',e=>{e.preventDefault();const id=e.target.id;
   if(id==='jform')doJoin();
   if(id==='lform')ACT.addlocal();
+  if(id==='hform'&&G&&G.phase==='answer'){G.ans={t:clip($('ht').value.trim(),60),a:clip($('ha').value.trim(),60)};G.marks={t:okTitle(G.ans.t,G.song.t),a:okArtist(G.ans.a,G.song.a)};ACT.award();return}
   if(id==='aform'){const t=clip($('at').value.trim(),60),a=clip($('aa').value.trim(),60);if(!t&&!a)return;sendAct({k:'ans',t,a});e.target.querySelector('button').disabled=true;e.target.querySelector('button').textContent='Sent!'}
 });
 document.addEventListener('change',e=>{const el=e.target;if(el.id==='files'&&el.files.length)onFiles(el.files);if(el.id==='libfiles'&&el.files.length){importSongs([...el.files]);el.value=''}
