@@ -448,7 +448,7 @@ function startAudio(){
   aud.play().catch(()=>{});
 }
 const ACT={
-  host(){unlock();role='host';G=ls.get('hr.game')||freshGame();if(G.phase!=='lobby'&&G.src==='files'&&!H.files.length)G.phase='lobby';sync();joinRoom(G.code).then(()=>sync())},
+  host(){unlock();role='host';G=ls.get('hr.game')||freshGame();if(!G.players.H&&!G.noH)G.players.H={n:clip(P.name,20)||'Host',tm:'sun',s:0,on:1,local:1};if(G.phase!=='lobby'&&G.src==='files'&&!H.files.length)G.phase='lobby';sync();joinRoom(G.code).then(()=>sync())},
   join(){role='player';render()},
   home(){role=null;if(R){R.leave().catch(()=>{});R=null}render()},
   mode(v){G.mode=v;if(v==='timeline'&&G.target>10)G.target=10;sync()},
@@ -459,7 +459,8 @@ const ACT={
   pickfiles(){$('files').click()},
   addlocal(){const i=$('lname');const n=clip(i.value.trim(),20);if(!n)return;const id='L'+rid();G.players[id]={n,tm:TEAMS[Object.keys(G.players).length%4].id,s:0,on:1,local:1};i.value='';sync()},
   ltm(v){const p=G.players[v];if(p){const i=TEAMS.findIndex(t=>t.id===p.tm);p.tm=TEAMS[(i+1)%4].id;sync()}},
-  kick(v){delete G.players[v];sync()},
+  kick(v){delete G.players[v];if(v==='H')G.noH=1;sync()},
+  hplay(){G.noH=0;G.players.H={n:clip(P.name,20)||'Host',tm:'sun',s:0,on:1,local:1};sync()},
   newcode(){G.code=mkCode();sync();joinRoom(G.code).then(()=>sync())},
   start(){unlock();if(!Object.keys(G.players).length){toast('Nobody has joined yet. Share the code or add players on this screen.');return}
     for(const id in G.players)G.players[id].s=0;G.ts={};G.lines={};G.used=[];G.win=null;G.turn=null;G.n=0;
@@ -594,7 +595,8 @@ function hostMain(){
     if(ph!=='reveal')h+=`<p><button class="ghost" style="color:#fff" data-act="peek">${peek?'Hide answer':'Peek at the answer'}</button></p>${peek?`<p><b>${esc(s.t)}</b> by ${esc(s.a)} (${s.y||'?'})</p>`:''}`;
   }
   if(G.mode==='buzz'){
-    if(ph==='play'){const loc=Object.entries(G.players).filter(([,p])=>p.local);
+    if(ph==='play'){const loc=Object.entries(G.players).filter(([id,p])=>p.local&&id!=='H'),me=G.players.H,ml=G.locked.includes('H');
+      if(me)h+=`<button class="buzz" data-act="lbuzz" data-v="H" ${ml?'disabled':''} style="${G.teams?`box-shadow:0 16px 0 #6d0b03,0 0 0 8px ${TM[me.tm].c}`:''}">${ml?'Locked':'BUZZ'}</button><p class="mute">${ml?'Wrong answer. Wait for the next song.':'Tap or press the space bar to buzz'}</p>`;
       h+=`<h2 style="margin-top:12px">Waiting for a buzz…</h2>${G.locked.length?`<p class="mute">Locked out: ${G.locked.map(i=>esc(G.players[i]?.n)).join(', ')}</p>`:''}`;
       if(loc.length)h+=`<div class="lbz">${loc.map(([id,p],i)=>`<button data-act="lbuzz" data-v="${id}" style="background:${G.teams?TM[p.tm].c:'#fff'}" ${G.locked.includes(id)?'disabled':''}>${esc(p.n)}${i<9?` <span class="mute">(${i+1})</span>`:''}</button>`).join('')}</div>`;
       h+=`<p style="margin-top:14px"><button class="ghost" style="color:#fff" data-act="reveal">Nobody knows it, reveal</button></p>`;}
@@ -647,7 +649,7 @@ function setup(){
   ${G.src==='lib'?libPanel():G.src==='deck'?`<div class="row" style="margin-top:10px">${DECADES.map(d=>`<button class="pill ${G.dec.includes(d)?'sel':''}" data-act="dec" data-v="${d}">${String(d).slice(2)}s</button>`).join('')}</div>`
    :`<div class="row" style="margin-top:10px"><button class="go" data-act="pickfiles">${H.files.length?'Pick other files':'Pick music files'}</button><span class="mute">${H.files.length?H.files.length+' songs ready':'Select many at once. Title, artist and year come from the file tags.'}</span></div>`}
   <input type="file" id="files" multiple accept="audio/*,.mp3,.m4a" hidden>
-  <h3>Players</h3>
+  <h3>Players</h3>${G.players.H?`<div class="row" style="margin-bottom:8px"><label for="hname" class="mute">You play too, as</label><input id="hname" maxlength="20" value="${esc(G.players.H.n)}" style="flex:1;max-width:240px"></div>`:`<p><button class="pill" data-act="hplay">I want to play too</button></p>`}
   <div style="text-align:center;background:var(--bg);color:#fff;border-radius:18px;padding:14px;margin-bottom:12px"><div class="mute" style="color:#fff">Friends open this page on their phone, tap Join and enter</div><div class="code">${esc(G.code)}</div>
    ${live?'':`<div class="mute" style="color:#fff">${roomState==='wait'?'Connecting to the live room…':'No connection to the game server. You can still play on this device by adding players below.'}</div>`}
    <button class="ghost" style="color:#fff;min-height:36px;padding:4px 12px;margin-top:6px" data-act="newcode">New code</button></div>
@@ -708,9 +710,9 @@ document.addEventListener('submit',e=>{e.preventDefault();const id=e.target.id;
   if(id==='hform'&&G&&G.phase==='answer'){G.ans={t:clip($('ht').value.trim(),60),a:clip($('ha').value.trim(),60)};G.marks={t:okTitle(G.ans.t,G.song.t),a:okArtist(G.ans.a,G.song.a)};ACT.award();return}
   if(id==='aform'){const t=clip($('at').value.trim(),60),a=clip($('aa').value.trim(),60);if(!t&&!a)return;sendAct({k:'ans',t,a});e.target.querySelector('button').disabled=true;e.target.querySelector('button').textContent='Sent!'}
 });
-document.addEventListener('change',e=>{const el=e.target;if(el.id==='files'&&el.files.length)onFiles(el.files);if(el.id==='libfiles'&&el.files.length){importSongs([...el.files]);el.value=''}
+document.addEventListener('change',e=>{const el=e.target;if(el.id==='hname'&&G?.players?.H){G.players.H.n=clip(el.value.trim(),20)||'Host';P.name=G.players.H.n;ls.set('hr.me',P);sync()}if(el.id==='files'&&el.files.length)onFiles(el.files);if(el.id==='libfiles'&&el.files.length){importSongs([...el.files]);el.value=''}
   if(el.dataset.lib&&DB){const f=el.dataset.f;let v=clip(el.value.trim(),80);if(f==='y')v=parseInt(v)||0;DB.doc('songs/'+el.dataset.lib).update({[f]:v}).catch(()=>toast('Could not save that change.'))}});
-document.addEventListener('keydown',e=>{if(role!=='host'||!G||G.phase!=='play'||G.mode!=='buzz'||/INPUT|TEXTAREA/.test(e.target.tagName))return;const n=+e.key;if(n>=1&&n<=9){const loc=Object.keys(G.players).filter(i=>G.players[i].local);if(loc[n-1])ACT.lbuzz(loc[n-1])}});
+document.addEventListener('keydown',e=>{if(role!=='host'||!G||G.phase!=='play'||G.mode!=='buzz'||/INPUT|TEXTAREA/.test(e.target.tagName))return;if(e.key===' '&&G.players.H){e.preventDefault();ACT.lbuzz('H');return}const n=+e.key;if(n>=1&&n<=9){const loc=Object.keys(G.players).filter(i=>G.players[i].local&&i!=='H');if(loc[n-1])ACT.lbuzz(loc[n-1])}});
 aud.addEventListener('play',render);aud.addEventListener('pause',render);
 // keep the join form's text when the page re-renders
 document.addEventListener('input',e=>{if(e.target.id==='jname')P.name=e.target.value;if(e.target.id==='jcode')P.code=e.target.value.toUpperCase()});
