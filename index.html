@@ -419,7 +419,7 @@ function nextSong(){
   if(G.src==='files'&&!H.files.length){toast('Pick your music files first.');return}
   if(G.src==='lib'&&!LIB.length){toast('The song library is empty. Add songs first.');return}
   const s=pick(); if(!s){toast(G.mode==='timeline'?'No songs with a year found.':'No songs match your filters.');return}
-  G.n++;G.song=s;G.buzz=null;G.locked=[];G.ans=null;G.marks={t:false,a:false};G.res=null;peek=false;
+  G.pu=null;G.pst=0;G.n++;G.song=s;G.buzz=null;G.locked=[];G.ans=null;G.marks={t:false,a:false};G.res=null;peek=false;
   if(G.mode==='timeline'){const ks=keys(); if(!ks.length){toast('Add players first.');return}
     const i=ks.indexOf(G.turn); G.turn=ks[(i+1)%ks.length]; ensureLine(G.turn)}
   G.phase='play'; startAudio(); sync();
@@ -440,7 +440,9 @@ function clipUrl(asset){
 }
 function startAudio(){
   if(G.src==='deck'){const s=G.song,n=G.n;aud.pause();H.noPrev=0;
-    preview(s).then(u=>{if(G.n!==n)return;if(!u){H.noPrev=n;render();return}aud.onloadedmetadata=null;aud.src=u;aud.play().catch(()=>toast('Tap Play to start the song.'))}).catch(()=>{H.noPrev=n;render()});return}
+    preview(s).then(u=>{if(G.n!==n)return;if(!u){H.noPrev=n;render();return}aud.onloadedmetadata=null;aud.src=u;aud.load();
+      const go=()=>{if(G.n===n&&G.phase!=='answer')aud.play().catch(()=>toast('Tap Play to start the song.'))};
+      if(G.ev){G.pu=u;G.pst=Date.now()+2500;sync();setTimeout(go,2500)}else go()}).catch(()=>{H.noPrev=n;render()});return}
   if(G.src==='lib'){const s=LIB[G.song.i];if(!s)return;const n=G.n;aud.pause();
     clipUrl(s.asset).then(u=>{if(G.n!==n||!u)return;aud.onloadedmetadata=null;aud.src=u;aud.play().catch(()=>toast('Tap Play to start the song.'))}).catch(()=>toast('Could not load this song. Tap Next song.'));return}
   if(G.src!=='files')return; const f=H.files[G.song.i]; if(!f)return;
@@ -491,6 +493,9 @@ const ACT={
   pteam(v){P.team=v;ls.set('hr.me',P);if(R)R.presence({team:v}).catch(()=>{});render()},
   buzz(){unlock();sendAct({k:'buzz'});play('buzz');const b=$('bz');if(b){b.disabled=true;b.textContent='…'}},
   pnext(){sendAct({k:'next'})},
+  phear(){PA.blocked=false;PA.started=true;const g=HG;try{const late=(Date.now()-(+g.pst||0))/1000;if(late>0&&late<28)aud.currentTime=late}catch(e){}aud.play().catch(()=>{PA.blocked=true});render()},
+  pmute(){PA.mute=!PA.mute;if(PA.mute){aud.pause();PA.u=null}else{unlockAudio();PA.u=null;syncAudio()}render()},
+  ev(v){G.ev=v==='1';sync()},
   pskip(){sendAct({k:'skip'})},
   leave(){ACT.home()}
 };
@@ -500,7 +505,7 @@ function sendAct(a){ if(!R||!HG)return; R.presence({act:{...a,id:Date.now(),n:HG
 function pub(){
   const show=G.phase==='reveal'||G.phase==='over';
   const pl={};for(const id in G.players){const p=G.players[id];pl[id]={n:p.n,tm:p.tm,s:p.s,on:p.on?1:0}}
-  let o={v:1,code:G.code,mode:G.mode,teams:G.teams,target:G.target,phase:G.phase,n:G.n,players:pl,ts:G.ts,buzz:G.buzz,locked:G.locked,ans:G.ans,res:G.res,win:G.win,turn:G.turn,src:G.src,song:show&&G.song?{t:G.song.t,a:G.song.a,y:G.song.y}:null,lines:G.mode==='timeline'?G.lines:{}};
+  let o={v:1,code:G.code,mode:G.mode,teams:G.teams,target:G.target,phase:G.phase,n:G.n,players:pl,ts:G.ts,buzz:G.buzz,locked:G.locked,ans:G.ans,res:G.res,win:G.win,turn:G.turn,src:G.src,song:show&&G.song?{t:G.song.t,a:G.song.a,y:G.song.y}:null,lines:G.mode==='timeline'?G.lines:{},ev:!!G.ev,pu:G.ev&&G.pu&&/play|answer|reveal/.test(G.phase)?G.pu:null,pst:G.pst||0};
   if(JSON.stringify(o).length>3600){o.lines=G.turn?{[G.turn]:G.lines[G.turn]}:{};o.cnt=Object.fromEntries(Object.entries(G.lines).map(([k,v])=>[k,v.length]))}
   if(JSON.stringify(o).length>3800){for(const id in o.players)o.players[id].n=o.players[id].n.slice(0,10)}
   return o;
@@ -519,10 +524,24 @@ function playerPeers(peers){
     if(HG.phase==='reveal'&&prevPhase!=='reveal'){const r=HG.res||{};play(r.pts||r.ok?'ok':'no')}
     if(HG.phase==='over'&&prevPhase!=='over')play('win');
   }
-  render();
+  syncAudio();render();
+}
+const SILENT='data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA=';
+const PA={u:null,blocked:false,started:false,mute:false,t:0};
+function unlockAudio(){try{aud.src=SILENT;aud.play().catch(()=>{})}catch(e){}}
+function syncAudio(){
+  if(role!=='player')return; const g=HG;
+  const ok=g&&g.ev&&typeof g.pu==='string'&&/^https:\/\/[a-z0-9.-]+\.(apple\.com|mzstatic\.com)\//i.test(g.pu)&&!PA.mute;
+  if(!ok){if(PA.u){aud.pause();PA.u=null}return}
+  if(PA.u!==g.pu){PA.u=g.pu;PA.blocked=false;PA.started=false;clearTimeout(PA.t);aud.src=g.pu;aud.load();
+    const go=()=>{if(PA.u!==g.pu||HG?.phase==='answer')return;const late=(Date.now()-(+g.pst||0))/1000;try{if(late>.3&&late<28)aud.currentTime=late}catch(e){}
+      PA.started=true;aud.play().catch(()=>{PA.blocked=true;render()})};
+    PA.t=setTimeout(go,Math.max(0,Math.min(5000,(+g.pst||0)-Date.now())));return}
+  if(g.phase==='answer'||g.phase==='over'||g.phase==='lobby')aud.pause();
+  else if(PA.started&&aud.paused&&!PA.blocked)aud.play().catch(()=>{});
 }
 async function doJoin(){
-  unlock(); const name=clip($('jname').value.trim(),20), code=$('jcode').value.trim().toUpperCase().replace(/[^A-Z0-9]/g,'');
+  unlock();unlockAudio(); const name=clip($('jname').value.trim(),20), code=$('jcode').value.trim().toUpperCase().replace(/[^A-Z0-9]/g,'');
   if(!name||code.length<3){joinErr='Type your name and the 4-letter code from the host screen.';render();return}
   P.name=name;P.code=code;ls.set('hr.me',P);joinErr='';role='player';P.joined=true;render();
   const r=await joinRoom(code);
@@ -642,6 +661,10 @@ function setup(){
    <button class="opt ${!G.teams?'sel':''}" data-act="teams" data-v="0"><b>Everyone for themselves</b>Each player scores alone.</button>
    <button class="opt ${G.teams?'sel':''}" data-act="teams" data-v="1"><b>Teams</b>Players pick a team when they join.</button></div>
   <h3>${G.mode==='timeline'?'Cards to win':'Points to win'}</h3><div class="row">${(G.mode==='timeline'?[5,8,10]:[5,10,15,20]).map(n=>`<button class="pill ${G.target===n?'sel':''}" data-act="target" data-v="${n}">${n}</button>`).join('')}</div>
+  <h3>Where are you playing?</h3><div class="grid2">
+   <button class="opt ${!G.ev?'sel':''}" data-act="ev" data-v="0"><b>Same room</b>The song plays only on this screen.</button>
+   <button class="opt ${G.ev?'sel':''}" data-act="ev" data-v="1"><b>Different places</b>The song plays on every phone at the same moment.</button></div>
+  ${G.ev&&G.src!=='deck'?'<p class="mute">Playing everywhere works with the hit list. Your own files only play on this screen.</p>':''}
   <h3>Music</h3><div class="grid2">
    <button class="opt ${G.src==='deck'?'sel':''}" data-act="src" data-v="deck"><b>Hit list (${DECK.length} songs)</b>Hits from the 60s to today. A 30-second clip plays automatically, title hidden.</button>
    <button class="opt ${G.src==='files'?'sel':''}" data-act="src" data-v="files"><b>My music files</b>Pick MP3s from this device for tonight only.</button>
@@ -688,7 +711,7 @@ function playerMain(){
   if(ph==='reveal'||ph==='over'){h+=reveal(g.song||{},g.res,g);return h+(ph==='reveal'?'<p><button class="big go2" data-act="pnext">Next song</button></p>':'')+'</div>'}
   if(g.mode==='buzz'){
     if(ph==='play'){const locked=(g.locked||[]).includes(pid);
-      h+=`<div class="eq on"><i></i><i></i><i></i><i></i><i></i></div><button id="bz" class="buzz" data-act="buzz" ${locked?'disabled':''} style="${tc?`box-shadow:0 16px 0 #6d0b03,0 0 0 8px ${tc}`:''}">${locked?'Locked':'HITA'}</button><p>${locked?'Wrong answer. Wait for the next song.':'Know it? Smash the button!'}</p><p><button class="ghost" style="color:#fff" data-act="pskip">Nobody knows it, reveal</button></p>`;}
+      h+=`<div class="eq on"><i></i><i></i><i></i><i></i><i></i></div><button id="bz" class="buzz" data-act="buzz" ${locked?'disabled':''} style="${tc?`box-shadow:0 16px 0 #6d0b03,0 0 0 8px ${tc}`:''}">${locked?'Locked':'HITA'}</button>${g.ev?(PA.blocked?`<p><button class="big go2" data-act="phear">Tap to hear the song</button></p>`:`<p><button class="ghost" style="color:#fff" data-act="pmute">${PA.mute?'Sound off on this phone. Turn on':'Sound on this phone. Mute'}</button></p>`):''}<p>${locked?'Wrong answer. Wait for the next song.':'Know it? Smash the button!'}</p><p><button class="ghost" style="color:#fff" data-act="pskip">Nobody knows it, reveal</button></p>`;}
     if(ph==='answer'){
       if(g.buzz===pid){
         h+=`<h2 class="flash" style="font-size:32px">You were first!</h2>${g.ans?`<div class="typed">Sent: <b>${esc(g.ans.t)}</b> by <b>${esc(g.ans.a)}</b><br><span class="mute">The host is checking…</span></div>`:
