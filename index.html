@@ -5,6 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Hit Race</title>
 <meta name="description" content="Hit Race is a multiplayer song guessing party game. One screen plays the music while friends buzz in on their own phones to name the song title and artist; the fastest correct answer wins the point, solo or in teams. A timeline mode has teams place each song in the right year, like a music history card game. Black, white and grey throughout, built from circles that work as record, clock and buzzer.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Hit Race">
+<meta property="og:description" content="You're invited to a song guessing game. Tap, type your name and play.">
 <meta name="theme-color" content="#f2f2f2">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -7053,6 +7056,12 @@ function freshGame(keep){
   return {code:keep?.code||mkCode(),mode:keep?.mode||'buzz',teams:keep?.teams||false,target:keep?.target||10,src:keep?.src||'deck',dec:keep?.dec||DECADES.slice(),lvl:keep?.lvl||'hard',
     phase:'lobby',n:0,players:keep?.players||{},ts:{},buzz:null,locked:[],ans:null,marks:{t:false,a:false},song:null,used:[],lines:{},turn:null,res:null,win:null};
 }
+// invite link: this exact page plus #join=CODE, so friends open the same version as the host
+const inviteCode=()=>(/^#join=([a-z0-9]{3,6})$/i.exec(location.hash)?.[1]||'').toUpperCase();
+const canInvite=()=>/^https?:$/.test(location.protocol)&&!window.claude;
+let INV='', copied=false, copiedT;
+const inviteLabel=()=>copied?'Link copied':'Share invite link';
+function openInvite(){INV=inviteCode();if(!INV)return false;role='player';P.code=INV;P.joined=false;joinErr='';render();return true}
 function mkCode(){const c='BCDFGHJKLMNPQRSTVWXZ';return Array.from({length:4},()=>c[rnd(c.length)]).join('')}
 
 // ---------- room ----------
@@ -7075,6 +7084,8 @@ async function joinRoom(code){
   cli.on('error',e=>console.warn('mqtt',e));
   cli.on('message',(t,buf)=>{const txt=String(buf);if(!txt)peers.delete(t);else{try{const pr=JSON.parse(txt);if(pr&&typeof pr==='object'&&!Array.isArray(pr))peers.set(t,{presence:pr,updatedAt:Date.now()})}catch(e){}}emit()});
   R={presence(patch){for(const k in patch){if(patch[k]===null)delete me[k];else me[k]=patch[k]}pub();return Promise.resolve()},
+     // phones freeze the page while the share sheet or a chat app is open, so the host gets a fresh connection afterwards
+     wake(){if(host&&cli.connected)try{cli.stream.destroy()}catch(e){}},
      leave(){try{if(!host&&cli.connected)cli.publish(myT,'',{retain:true});cli.end(false)}catch(e){}return Promise.resolve()}};
   return R;
 }
@@ -7103,12 +7114,17 @@ function pick(){
   }
   const s=fresh[rnd(fresh.length)]; G.used.push(s.i); return {t:s.t,a:s.a,y:s.y,i:s.i};
 }
+// players who come by invite link have not picked a team yet: put them in the smallest one
+function openTeam(){
+  const n=t=>Object.values(G.players).filter(p=>p.tm===t.id).length;
+  const used=TEAMS.filter(n), ts=used.length>1?used:[...used,...TEAMS.filter(t=>!n(t))].slice(0,2);
+  return ts.reduce((a,b)=>n(b)<n(a)?b:a).id;
+}
 function hostPeers(peers){
   if(!G)return; let ch=false; const here=new Set();
   for(const p of peers){const pr=p.presence||{}; if(pr.role!=='player'||!pr.pid)continue;
     const id=clip(pr.pid,24); here.add(id);
-    const name=clip(pr.name,20)||'Player', tm=TM[pr.team]?pr.team:'sun';
-    const cur=G.players[id];
+    const name=clip(pr.name,20)||'Player', cur=G.players[id], tm=TM[pr.team]?pr.team:cur?.tm||openTeam();
     if(!cur){G.players[id]={n:name,tm,s:0,on:1};ch=true;if(G.mode==='timeline'&&G.phase!=='lobby')ensureLine(keyOf(id))}
     else if(cur.n!==name||cur.tm!==tm||!cur.on){cur.n=name;if(G.phase==='lobby'||!G.teams)cur.tm=tm;cur.on=1;ch=true}
     const a=pr.act; if(a&&typeof a.id==='number'&&a.id>(H.seen[id]||0)){H.seen[id]=a.id;if(handleAct(id,a))ch=true}
@@ -7209,7 +7225,15 @@ function startAudio(){
 const ACT={
   host(){unlock();role='host';G=ls.get('hr.game')||freshGame();if(!G.players.H&&!G.noH)G.players.H={n:clip(P.name,20)||'Host',tm:'sun',s:0,on:1,local:1};if(G.phase!=='lobby'&&G.src==='files'&&!H.files.length)G.phase='lobby';sync();joinRoom(G.code).then(()=>sync())},
   join(){role='player';render()},
-  home(){role=null;if(R){R.leave().catch(()=>{});R=null}render()},
+  async invite(){
+    const url=location.origin+location.pathname+'#join='+(role==='host'?G.code:P.code);
+    if(navigator.share&&matchMedia('(pointer:coarse)').matches){
+      try{await navigator.share({title:'Hit Race',text:'Play Hit Race with me! Tap the link and type your name.',url});return}catch(e){if(e.name==='AbortError')return}
+    }
+    try{await navigator.clipboard.writeText(url)}catch(e){window.prompt('Copy this invite link:',url);return}
+    copied=true;clearTimeout(copiedT);copiedT=setTimeout(()=>{copied=false;render()},2500);render();
+  },
+  home(){INV='';if(location.hash)history.replaceState(null,'',location.pathname+location.search);role=null;if(R){R.leave().catch(()=>{});R=null}render()},
   mode(v){G.mode=v;if(v==='timeline'&&G.target>10)G.target=10;sync()},
   teams(v){G.teams=v==='1';sync()},
   target(v){G.target=+v;sync()},
@@ -7301,9 +7325,9 @@ function syncAudio(){
   else if(PA.started&&aud.paused&&!PA.blocked)aud.play().catch(()=>{});
 }
 async function doJoin(){
-  unlock();unlockAudio(); const name=clip($('jname').value.trim(),20), code=$('jcode').value.trim().toUpperCase().replace(/[^A-Z0-9]/g,'');
-  if(!name||code.length<3){joinErr='Type your name and the 4-letter code from the host screen.';render();return}
-  P.name=name;P.code=code;ls.set('hr.me',P);joinErr='';role='player';P.joined=true;render();
+  unlock();unlockAudio(); const name=clip($('jname').value.trim(),20), code=(INV||$('jcode').value).trim().toUpperCase().replace(/[^A-Z0-9]/g,'');
+  if(!name||code.length<3){joinErr=INV?'Type your name to join.':'Type your name and the 4-letter code from the host screen.';render();return}
+  P.name=name;P.code=code;if(INV)P.team='';ls.set('hr.me',P);joinErr='';role='player';P.joined=true;render();
   const r=await joinRoom(code);
   if(!r){joinErr=joinErr||'Could not reach the game server. Check the internet connection and try again.';P.joined=false;render();return}
   r.presence({role:'player',pid,name,team:P.team}).catch(()=>{});
@@ -7397,12 +7421,12 @@ function landing(){
     <div class="steps"><p class="lead">One screen plays the music, everyone buzzes on their own phone. Fastest right answer with title and artist takes the point.</p>
     <div><b>Buzzer race</b>First to buzz and name title and artist scores.</div><div><b>Teams</b>Split into up to 4 teams across devices.</div><div><b>Timeline</b>Place each song in the right year. First to fill the line wins.</div></div></div>`;
 }
-const teamPick=()=>`<div class="teams">${TEAMS.map((t,i)=>`<button type="button" class="li ${sel(P.team===t.id)}" data-act="pteam" data-v="${t.id}">${mk(t.id)}<span class="n">${esc(t.n)}</span>${arr()}</button>`).join('')}</div>`;
+const teamPick=()=>`<div class="teams">${TEAMS.map((t,i)=>`<button type="button" class="li ${sel((P.team||HG?.players?.[pid]?.tm)===t.id)}" data-act="pteam" data-v="${t.id}">${mk(t.id)}<span class="n">${esc(t.n)}</span>${arr()}</button>`).join('')}</div>`;
 function joinForm(){
-  return `<form id="jform"><div class="top"><h2 class="l">Join a game</h2>${quiet('home','Back','l')}</div>
-  <div class="fld"><label for="jcode">Game code from the host screen</label><input id="jcode" maxlength="6" autocapitalize="characters" autocomplete="off" spellcheck="false" value="${esc(P.code)}"></div>
+  return `<form id="jform"><div class="top"><h2 class="l">${INV?`Join game ${esc(INV)}`:'Join a game'}</h2>${quiet('home','Back','l')}</div>
+  ${INV?'':`<div class="fld"><label for="jcode">Game code from the host screen</label><input id="jcode" maxlength="6" autocapitalize="characters" autocomplete="off" spellcheck="false" value="${esc(P.code)}"></div>`}
   <div class="fld"><label for="jname">Your name</label><input id="jname" maxlength="20" autocomplete="nickname" value="${esc(P.name)}"></div>
-  <div><h3>Your team (for team games)</h3>${teamPick()}
+  <div>${INV?'':`<h3>Your team (for team games)</h3>${teamPick()}`}
   ${joinErr?`<div class="warn" role="alert">${esc(joinErr)}</div>`:''}</div>
   <button class="rise" type="submit">${disc('none')}<span>Let's go ${arr()}</span></button></form>`;
 }
@@ -7472,7 +7496,8 @@ function setup(){
   const opt=(act,v,on,t,d)=>`<button class="li opt ${sel(on)}" data-act="${act}" data-v="${v}"><i class="rad"></i><span><b>${t}</b>${d}</span>${arr()}</button>`;
   const sec=(t,b)=>`<div class="sec"><h3>${t}</h3><div>${b}</div></div>`;
   return `<div class="sheet"><h2>Set up the game</h2>
-  <div class="invite">${disc('none',{cls:'lo'})}<span class="l">Friends open this page on their phone, tap Join and enter</span><div class="code">${esc(G.code)}</div>
+  <div class="invite">${disc('none',{cls:'lo'})}<span class="l">${canInvite()?'Send friends the link. They type their name and they’re in. Or they open this page, tap Join and enter':'Friends open this page on their phone, tap Join and enter'}</span><div class="code">${esc(G.code)}</div>
+   ${canInvite()?`<button class="go" data-act="invite">${inviteLabel()} ${arr()}</button>`:''}
    <div>${live?'':`<p class="mute">${roomState==='wait'?'Connecting to the live room…':'No connection to the game server. You can still play on this device by adding players below.'}</p>`}${quiet('newcode','New code')}</div></div>
   ${sec('Game mode',opt('mode','buzz',G.mode==='buzz','Buzzer race','First to buzz and name the title and artist. 1 point each.')+opt('mode','timeline',G.mode==='timeline','Timeline','Take turns placing each song in the right year.'))}
   ${sec('Who plays',opt('teams','0',!G.teams,'Everyone for themselves','Each player scores alone.')+opt('teams','1',G.teams,'Teams','Players pick a team when they join.'))}
@@ -7500,6 +7525,7 @@ function board(g){
     h+=ps.map(({id,p,s})=>`<div class="li ${p.on?'':'off'} ${g.buzz===id||(tl&&g.turn===id&&g.phase!=='lobby')?'now':''}">${dial(s,g.target)}<span class="n">${esc(p.n)}${id===pid?' (you)':''}</span>${g.buzz===id?'<span class="tag">buzzed</span>':''}${(g.locked||[]).includes(id)?'<span class="tag">locked</span>':''}${tl&&g.turn===id?'<span class="tag">turn</span>':''}<span class="s">${s}</span></div>`).join('')||'<p class="mute" style="padding-top:14px">Nobody yet.</p>';
   }
   if(tl&&g.phase!=='lobby'&&role==='host'){h+=`<div class="yrs"><h3>Timelines</h3>`+keys().map(k=>`<p class="mute">${esc(keyName(k))}: ${sorted(k).map(c=>c.y).join(' · ')}</p>`).join('')+'</div>'}
+  if(canInvite()&&(role==='player'||g.phase!=='lobby'))h+=`<div style="padding-top:16px">${quiet('invite',inviteLabel())}</div>`;
   return h+'</div>';
 }
 const wait=(d,b)=>`<div class="stage wait ${b.includes('class="teams"')?'tms':''}"><span class="rise">${d}</span><div class="txtb">${b}</div></div>`;
@@ -7546,6 +7572,10 @@ document.addEventListener('keydown',e=>{if(role!=='host'||!G||G.phase!=='play'||
 aud.addEventListener('playing',()=>{H.blocked=false;PA.blocked=false;render()});aud.addEventListener('play',render);aud.addEventListener('pause',render);
 // keep the join form's text when the page re-renders
 document.addEventListener('input',e=>{if(e.target.id==='jname')P.name=e.target.value;if(e.target.id==='jcode')P.code=e.target.value.toUpperCase()});
+
+let hidAt=0;
+document.addEventListener('visibilitychange',()=>{if(document.hidden)hidAt=Date.now();else if(hidAt&&Date.now()-hidAt>5000)R?.wake?.()});
+window.addEventListener('hashchange',()=>{if(role==='host'||!inviteCode())return;if(R){R.leave();R=null}HG=null;openInvite()});
 
 // ---------- song library (stored with the game) ----------
 let LIB=[],DB=null,ASSETS=null,libBusy='',delArm=null,libErr=[];
@@ -7621,6 +7651,7 @@ Object.assign(ACT,{
 function start(d){
   if(d&&d.role==='host'){ACT.host();return}
   if(d&&d.role==='player'&&d.joined&&P.name&&P.code){role='player';P.joined=true;render();joinRoom(P.code).then(r=>{if(r)r.presence({role:'player',pid,name:P.name,team:P.team}).catch(()=>{});render()});return}
+  if(openInvite())return;
   render(); getRoom();
 }
 initLib();
